@@ -15,15 +15,15 @@
 <link rel="stylesheet" href="comum.css">
 <style>
 body{background:linear-gradient(170deg,#ff9fd0 0%,#ffd1e8 40%,#fff1c9 100%)}
-#casa{justify-content:center;gap:clamp(16px,4vh,40px)}
-h1{margin:0;font-size:clamp(46px,9vw,92px);color:#fff;text-shadow:0 6px 0 #e0408a,0 12px 20px rgba(0,0,0,.15);text-align:center;line-height:1.05}
-.sub{font-size:clamp(24px,4vw,36px);font-weight:800;color:#b5306f}
-.jogos{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;justify-content:center}
-a.jogo{width:clamp(250px,36vw,360px);height:clamp(260px,38vw,370px);border-radius:44px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s}
+#casa{justify-content:center;gap:max(16px,min(4vh,40px))}
+h1{margin:0;font-size:max(46px,min(9vw,92px));color:#fff;text-shadow:0 6px 0 #e0408a,0 12px 20px rgba(0,0,0,.15);text-align:center;line-height:1.05}
+.sub{font-size:max(24px,min(4vw,36px));font-weight:800;color:#b5306f}
+.jogos{display:flex;gap:max(18px,min(4vw,44px));flex-wrap:wrap;justify-content:center}
+a.jogo{width:max(250px,min(36vw,360px));height:max(260px,min(38vw,370px));border-radius:44px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s}
 a.jogo:active{transform:translateY(7px);box-shadow:0 5px 0 rgba(0,0,0,.18)}
-.jogo .ic{font-size:clamp(100px,16vw,160px);line-height:1}
-.jogo b{font-size:clamp(30px,4.6vw,44px);text-align:center;line-height:1.05}
-.jogo span{font-size:clamp(18px,2.6vw,24px);font-weight:700;opacity:.95}
+.jogo .ic{font-size:max(100px,min(16vw,160px));line-height:1}
+.jogo b{font-size:max(30px,min(4.6vw,44px));text-align:center;line-height:1.05}
+.jogo span{font-size:max(18px,min(2.6vw,24px));font-weight:700;opacity:.95}
 .nuvem{position:fixed;font-size:70px;opacity:.9;pointer-events:none}
 </style>
 </head>

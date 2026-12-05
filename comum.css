@@ -2,7 +2,7 @@
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
 body{font-family:"Baloo 2","Chalkboard SE","Comic Sans MS",ui-rounded,system-ui,-apple-system,sans-serif;color:#3b2a59;background:#fff6e9}
 button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
-.ecra{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)}
+.ecra{position:fixed;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)}
 .ecra.ativo{display:flex}
 .barra{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;z-index:5}
 .btn-redondo{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 5px 0 rgba(59,42,89,.25);font-size:34px;display:flex;align-items:center;justify-content:center;transition:transform .08s}
@@ -15,7 +15,16 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none
 @keyframes abana{0%,100%{transform:translateX(0)}20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
 .flutua{animation:flutua 3s ease-in-out infinite}
 @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-#confetis{position:fixed;inset:0;pointer-events:none;z-index:100}
-.elogio{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(0);font-size:clamp(48px,10vw,96px);font-weight:900;color:#ff5fa2;text-shadow:0 6px 0 #fff,0 10px 18px rgba(0,0,0,.2);z-index:101;pointer-events:none;white-space:nowrap;transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+#confetis{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:100}
+.elogio{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(0);font-size:max(48px,min(10vw,96px));font-weight:900;color:#ff5fa2;text-shadow:0 6px 0 #fff,0 10px 18px rgba(0,0,0,.2);z-index:101;pointer-events:none;white-space:nowrap;transition:transform .3s cubic-bezier(.2,1.6,.4,1),opacity .3s}
 .elogio.ver{transform:translate(-50%,-50%) scale(1)}
-.inicio-toque{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:inherit}
+.inicio-toque{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:inherit}
+/* iPad antigo (Safari 12-14): sem "gap" em flexbox -> margens */
+.sem-gap .inicio-toque>*{margin:10px 0}
+.sem-gap #casa>*{margin:12px 0}.sem-gap .jogos>*{margin:12px}
+.sem-gap #palco>*{margin:8px 0}.sem-gap .opcoes>*{margin:9px}.sem-gap .casas>*{margin:0 6px}
+.sem-gap .prateleira>*{margin:4px}.sem-gap .soma>*{margin:0 8px}.sem-gap .grupo>*{margin:2px}
+.sem-gap .cliente>*{margin:0 7px}.sem-gap .linha>*{margin:8px 10px}.sem-gap .balcao>*{margin:8px 18px}
+.sem-gap .mesa>*{margin:5px}.sem-gap .carteira>*{margin:6px}.sem-gap #fim>*{margin:10px 0}
+.sem-gap #menu>*{margin:0 0 8px}.sem-gap .cartas>*{margin:12px}.sem-gap .paleta>*{margin:5px}
+.sem-gap .selos>*{margin:3px}.sem-gap .direita>*{margin-left:10px}.sem-gap .modos>*{margin:0 5px}

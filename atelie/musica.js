@@ -27,7 +27,7 @@
     for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); }
     eco.buffer = b;
     const molhado = ctx.createGain(); molhado.gain.value = 0.28;
-    eco.connect(molhado).connect(ctx.destination);
+    eco.connect(molhado); molhado.connect(ctx.destination);
     mestre.connect(ctx.destination); mestre.connect(eco);
   }
   function corda(m, t, vol, dur) {
@@ -37,7 +37,7 @@
     const g2 = ctx.createGain(); g2.gain.value = 0.25;
     lp.type = 'lowpass'; lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(900, t + dur * 0.6);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o1.connect(lp); o2.connect(g2).connect(lp); lp.connect(g).connect(mestre);
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(mestre);
     o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
   }
   function agendar() {
@@ -80,7 +80,7 @@
     if (ligada) comecar(); else parar();
   };
   const ouvir = document.getElementById('tOuvir');
-  const grupo = document.createElement('div'); grupo.style.cssText = 'display:flex;gap:10px';
+  const grupo = document.createElement('div'); grupo.className = 'direita'; grupo.style.display = 'flex';
   ouvir.parentNode.insertBefore(grupo, ouvir); grupo.appendChild(btn); grupo.appendChild(ouvir);
 
   // tocar só enquanto o ecrã Escrever está aberto

@@ -64,7 +64,7 @@
     o.type = tipo; o.frequency.setValueAtTime(freq, t);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
   }
   L.som = {
     toque: () => nota(660, 0, 0.09, 'triangle', 0.12),
@@ -133,11 +133,41 @@
     const d = document.createElement('div'); d.className = 'inicio-toque';
     d.style.background = cor;
     d.innerHTML = `<div class="flutua" style="font-size:140px">${emoji}</div>
-      <div style="font-size:clamp(40px,7vw,72px);font-weight:900;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2);text-align:center">${titulo}</div>
+      <div style="font-size:max(40px,min(7vw,72px));font-weight:900;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2);text-align:center">${titulo}</div>
       <button class="btn-grande" style="font-size:44px;padding:18px 48px">▶ Jogar</button>`;
     document.body.appendChild(d);
     d.querySelector('button').addEventListener('click', () => { L.desbloquearAudio(); L.som.pop(); d.remove(); depois(); });
   };
+
+
+  /* ---------- iPad antigo (iOS 12) ---------- */
+  // 1) flexbox sem "gap": marcar a página para usar margens (ver comum.css)
+  (function () {
+    const d = document.createElement('div'); d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+    d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div'));
+    document.body.appendChild(d); const tem = d.scrollHeight === 1; document.body.removeChild(d);
+    if (!tem) document.documentElement.classList.add('sem-gap');
+  })();
+  // 2) sem Pointer Events (Safari < 13): converter toques em pointerdown/move/up
+  if (!window.PointerEvent) {
+    if (!Element.prototype.setPointerCapture) Element.prototype.setPointerCapture = function () {};
+    const MAPA = { touchstart: 'pointerdown', touchmove: 'pointermove', touchend: 'pointerup', touchcancel: 'pointercancel' };
+    Object.keys(MAPA).forEach(function (t) {
+      document.addEventListener(t, function (e) {
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const toq = e.changedTouches[i], ev = document.createEvent('Event');
+          ev.initEvent(MAPA[t], true, true);
+          ev.pointerId = toq.identifier; ev.clientX = toq.clientX; ev.clientY = toq.clientY; ev.pointerType = 'touch';
+          (e.target || document).dispatchEvent(ev);
+        }
+      }, { capture: true, passive: false });
+    });
+  }
+  // 3) não deixar a página escorregar nem fazer zoom com os dedos (exceto listas que deslizam)
+  document.addEventListener('touchmove', function (e) {
+    if (!(e.target.closest && e.target.closest('.galeria'))) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
   /* Funciona sem rede depois da 1.ª visita */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

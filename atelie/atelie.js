@@ -69,7 +69,7 @@
   function abrirPintura(d) {
     atual = d; hist = []; seloP = null;
     L.ecra('pintar');
-    const f = $('#folha'); f.innerHTML = svgDe(d);
+    const f = $('#folha'); f.innerHTML = svgDe(d); ajustarFolha(); requestAnimationFrame(ajustarFolha);
     const svg = f.querySelector('svg'); aplicar(svg, d.id);
     const pal = $('#pPaleta');
     montarPaleta(pal, c => { corP = c; seloP = null; $('#pSelos').classList.remove('ver'); }, ESPECIAIS);
@@ -91,6 +91,11 @@
       r.style.fill = corP; L.som.pop(); guardarPintura(); verificarCompleto(svg);
     });
     L.falar('Escolhe uma cor e toca no desenho para pintar o ' + d.nome.toLowerCase() + '.');
+  }
+  function ajustarFolha() {
+    const f = $('#folha'), a = f.parentNode; if (!a.clientWidth) return;
+    const lado = Math.max(120, Math.min(a.clientWidth, a.clientHeight) - 4);
+    f.style.width = lado + 'px'; f.style.height = lado + 'px';
   }
   function verificarCompleto(svg) {
     const rs = [...svg.querySelectorAll('.r')];
@@ -295,7 +300,7 @@
   }
   function verificar() {
     if (feito) return;
-    const tot = amostras.flat(), ok = tot.filter(p => p.ok).length / tot.length;
+    const tot = [].concat.apply([], amostras), ok = tot.filter(p => p.ok).length / tot.length;
     const cadaUm = amostras.every(st => st.filter(p => p.ok).length / st.length > .85);
     if (ok > .9 && cadaUm) {
       feito = true; desenharQuadro(); L.som.certo(); L.confetis(80);
@@ -321,6 +326,7 @@
 
   window.addEventListener('resize', () => {
     if ($('#desenhar').classList.contains('ativo')) dimensionar();
+    if ($('#pintar').classList.contains('ativo')) ajustarFolha();
     if ($('#tracar').classList.contains('ativo')) { dimQuadro(); desenharQuadro(); }
   });
 

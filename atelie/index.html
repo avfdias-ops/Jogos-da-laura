@@ -14,45 +14,45 @@
 <link rel="stylesheet" href="../comum.css">
 <style>
 body{background:linear-gradient(160deg,#ffe3f1,#fff4d6 60%,#e2f4ff)}
-h1{margin:0;font-size:clamp(28px,5vw,46px);color:#d6337a;text-align:center}
+h1{margin:0;font-size:max(28px,min(5vw,46px));color:#d6337a;text-align:center}
 /* menu */
 #menu{justify-content:flex-start;gap:16px}
-.cartas{flex:1;display:flex;gap:clamp(16px,3vw,34px);flex-wrap:wrap;align-items:center;justify-content:center;width:100%}
-.carta{width:clamp(200px,28vw,280px);height:clamp(220px,32vw,320px);border-radius:36px;color:#fff;font-size:clamp(30px,4.5vw,44px);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .08s}
+.cartas{flex:1;display:flex;gap:max(16px,min(3vw,34px));flex-wrap:wrap;align-items:center;justify-content:center;width:100%}
+.carta{width:max(200px,min(28vw,280px));height:max(220px,min(32vw,320px));border-radius:36px;color:#fff;font-size:max(30px,min(4.5vw,44px));font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .08s}
 .carta:active{transform:translateY(6px)}
-.carta .ic{font-size:clamp(84px,13vw,130px);line-height:1}
+.carta .ic{font-size:max(84px,min(13vw,130px));line-height:1}
 /* galeria */
-.galeria{flex:1;width:100%;max-width:1000px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;padding:10px;align-content:start;-webkit-overflow-scrolling:touch}
-.miniatura{aspect-ratio:1;background:#fff;border-radius:26px;box-shadow:0 7px 0 #f1c3dc;padding:8px}
-.miniatura svg{width:100%;height:100%}
+.galeria{flex:1;width:100%;max-width:1000px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:18px;gap:18px;padding:10px;align-content:start;-webkit-overflow-scrolling:touch}
+.miniatura{position:relative;height:0;padding:0 0 100%;background:#fff;border-radius:26px;box-shadow:0 7px 0 #f1c3dc}
+.miniatura svg{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
 /* pintar */
 .area{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
-#folha{height:100%;max-height:100%;max-width:100%;aspect-ratio:1;background:#fff;border-radius:26px;box-shadow:0 8px 0 #f1c3dc;overflow:hidden;touch-action:none}
+#folha{width:300px;height:300px;flex:none;background:#fff;border-radius:26px;box-shadow:0 8px 0 #f1c3dc;overflow:hidden;touch-action:none}
 #folha svg{width:100%;height:100%;display:block}
 svg .r{fill:#fff;stroke:#3b2a59;stroke-width:4;stroke-linejoin:round;transition:fill .25s}
 svg .l{fill:none;stroke:#3b2a59;stroke-width:4;stroke-linecap:round}
 .paleta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:10px 4px 2px;max-width:1100px}
-.cor{width:clamp(48px,6.6vw,64px);height:clamp(48px,6.6vw,64px);border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;transition:transform .1s}
+.cor{width:max(48px,min(6.6vw,64px));height:max(48px,min(6.6vw,64px));border-radius:50%;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;transition:transform .1s}
 .cor.sel{transform:scale(1.22);border-color:#3b2a59}
-.ferr{width:clamp(52px,7vw,68px);height:clamp(52px,7vw,68px);border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font-size:clamp(28px,4vw,38px);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .1s}
+.ferr{width:max(52px,min(7vw,68px));height:max(52px,min(7vw,68px));border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);font-size:max(28px,min(4vw,38px));display:flex;align-items:center;justify-content:center;flex:none;transition:transform .1s}
 .ferr.sel{background:#ffe066;transform:scale(1.12)}
 .ferr .pt{border-radius:50%;background:#3b2a59}
 .selos{display:none;gap:6px;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:22px;padding:6px 10px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .selos.ver{display:flex}
-.selos button{font-size:clamp(34px,5vw,46px);width:1.4em;height:1.4em;border-radius:14px}
+.selos button{font-size:max(34px,min(5vw,46px));width:1.4em;height:1.4em;border-radius:14px}
 .selos button.sel{background:#ffe066}
 .direita{display:flex;gap:10px}
 /* desenhar */
-#tela{position:absolute;inset:0;width:100%;height:100%;background:#fff;border-radius:26px;box-shadow:0 8px 0 #f1c3dc;touch-action:none}
+#tela{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;background:#fff;border-radius:26px;box-shadow:0 8px 0 #f1c3dc;touch-action:none}
 /* traçar */
 #tracar .modos{display:flex;gap:10px}
-.modo{font-size:clamp(20px,3vw,28px);font-weight:800;background:#fff;border-radius:22px;padding:10px 18px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.modo{font-size:max(20px,min(3vw,28px));font-weight:800;background:#fff;border-radius:22px;padding:10px 18px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .modo.sel{background:#ff6fb5;color:#fff}
-#palavraTopo{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:10px;min-height:1.3em}
+#palavraTopo{font-size:max(34px,min(6vw,58px));font-weight:900;letter-spacing:10px;min-height:1.3em}
 #palavraTopo span{color:#d9c3d5}
 #palavraTopo span.feita{color:#2f9e44}
 #palavraTopo span.atual{color:#ff4f9a;text-decoration:underline}
-#quadro{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#quadro{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none}
 .setas{position:absolute;top:50%;transform:translateY(-50%);z-index:3}
 #ant{left:0}#seg{right:0}
 </style>
