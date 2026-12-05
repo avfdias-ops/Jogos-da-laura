@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jogos da Laura">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ff8cc6">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Jogos da Laura</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+body{background:linear-gradient(170deg,#ff9fd0 0%,#ffd1e8 40%,#fff1c9 100%)}
+#casa{justify-content:center;gap:clamp(16px,4vh,40px)}
+h1{margin:0;font-size:clamp(46px,9vw,92px);color:#fff;text-shadow:0 6px 0 #e0408a,0 12px 20px rgba(0,0,0,.15);text-align:center;line-height:1.05}
+.sub{font-size:clamp(24px,4vw,36px);font-weight:800;color:#b5306f}
+.jogos{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;justify-content:center}
+a.jogo{width:clamp(250px,36vw,360px);height:clamp(260px,38vw,370px);border-radius:44px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s}
+a.jogo:active{transform:translateY(7px);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.jogo .ic{font-size:clamp(100px,16vw,160px);line-height:1}
+.jogo b{font-size:clamp(30px,4.6vw,44px);text-align:center;line-height:1.05}
+.jogo span{font-size:clamp(18px,2.6vw,24px);font-weight:700;opacity:.95}
+.nuvem{position:fixed;font-size:70px;opacity:.9;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="nuvem flutua" style="left:4%;top:8%">☁️</div>
+<div class="nuvem flutua" style="right:6%;top:14%;animation-delay:-1.5s">🌈</div>
+<div class="nuvem flutua" style="left:8%;bottom:6%;animation-delay:-.8s">🌷</div>
+<div class="nuvem flutua" style="right:8%;bottom:8%;animation-delay:-2.2s">🦄</div>
+<section class="ecra ativo" id="casa">
+  <h1>Jogos da Laura</h1>
+  <div class="sub">Escolhe um jogo! 💖</div>
+  <div class="jogos">
+    <a class="jogo" href="aventura/" style="background:linear-gradient(160deg,#6fd3ff,#2f9e44)"><div class="ic flutua">🐛</div><b>A Aventura da Lili</b><span>🔤 letras e números 🔢</span></a>
+    <a class="jogo" href="atelie/" style="background:linear-gradient(160deg,#ff8cc6,#f08c00)"><div class="ic flutua" style="animation-delay:-1.5s">🎨</div><b>O Ateliê</b><span>🖍️ pintar e escrever ✍️</span></a>
+  </div>
+</section>
+<script src="comum.js"></script>
+</body>
+</html>
