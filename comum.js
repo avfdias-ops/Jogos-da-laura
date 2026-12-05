@@ -20,7 +20,8 @@
   L.falar = function (texto, depois) {
     if (!L.vozLigada || !('speechSynthesis' in window)) { if (depois) setTimeout(depois, 300); return; }
     try {
-      speechSynthesis.cancel();
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      if (speechSynthesis.paused) speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(texto);
       u.lang = 'pt-PT';
       if (voz) u.voice = voz;
@@ -36,9 +37,27 @@
   L.somLigado = localStorage.getItem('laura_som') !== '0';
   function ac() {
     if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
     return ctx;
   }
+  L.ctx = ac; // um só AudioContext para tudo (sons e música)
+
+  /* iPad/iPhone: o som só arranca depois de um toque e o modo silencioso cala o Web Audio.
+     A cada toque: acordar o áudio e pedir ao Safari para tocar como "media" (ignora o modo silencioso). */
+  let silencio = null;
+  function acordarAudio() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    const c = ac();
+    if (c) { try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+    if (!silencio) {
+      // pequeno ficheiro de silêncio: em iOS mais antigo põe o áudio da página em modo "media"
+      silencio = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+      silencio.setAttribute('playsinline', ''); silencio.loop = false;
+      silencio.play().catch(() => {});
+    }
+  }
+  ['touchend', 'pointerdown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, acordarAudio, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} } });
   function nota(freq, ini, dur, tipo = 'sine', vol = 0.18) {
     const c = ac(); if (!c || !L.somLigado) return;
     const t = c.currentTime + ini, o = c.createOscillator(), g = c.createGain();
@@ -56,7 +75,7 @@
     fanfarra: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => nota(f, i * .12, i == 5 ? .5 : .16, 'triangle', .16)); },
     pincel: () => nota(200 + Math.random() * 300, 0, .05, 'sine', .03)
   };
-  L.desbloquearAudio = () => { ac(); if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } };
+  L.desbloquearAudio = () => { acordarAudio(); if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } };
 
   /* ---------- Confetis ---------- */
   let cv, cx, pecas = [], anim = null;
