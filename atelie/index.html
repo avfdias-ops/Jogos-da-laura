@@ -25,6 +25,10 @@ h1{margin:0;font-size:max(28px,min(5vw,46px));color:#d6337a;text-align:center}
 .galeria{flex:1;width:100%;max-width:1000px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:18px;gap:18px;padding:10px;align-content:start;-webkit-overflow-scrolling:touch}
 .miniatura{position:relative;height:0;padding:0 0 100%;background:#fff;border-radius:26px;box-shadow:0 7px 0 #f1c3dc}
 .miniatura svg{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;padding:4px 0 6px;max-width:1100px}
+.cat{margin:5px;border-radius:24px;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);padding:6px 14px;font-size:max(18px,min(2.6vw,24px));font-weight:800;display:flex;flex-direction:column;align-items:center;min-width:86px;transition:transform .1s}
+.cat .ci{font-size:max(34px,min(5vw,46px));line-height:1.1}
+.cat.sel{background:#ff6fb5;color:#fff;transform:scale(1.08)}
 /* pintar */
 .area{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
 #folha{width:300px;height:300px;flex:none;background:#fff;border-radius:26px;box-shadow:0 8px 0 #f1c3dc;overflow:hidden;touch-action:none}
@@ -73,6 +77,7 @@ svg .l{fill:none;stroke:#3b2a59;stroke-width:4;stroke-linecap:round}
 
 <section class="ecra" id="galeria">
   <div class="barra"><button class="btn-redondo voltar">⬅️</button><h1>Escolhe um desenho</h1><div style="width:64px"></div></div>
+  <div class="cats" id="categorias"></div>
   <div class="galeria" id="listaDesenhos"></div>
 </section>
 
@@ -117,6 +122,7 @@ svg .l{fill:none;stroke:#3b2a59;stroke-width:4;stroke-linecap:round}
 
 <script src="../comum.js"></script>
 <script src="desenhos.js"></script>
+<script src="desenhos2.js"></script>
 <script src="atelie.js"></script>
 <script src="musica.js"></script>
 </body>

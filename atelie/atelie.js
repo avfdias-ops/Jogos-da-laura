@@ -34,9 +34,21 @@
     t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('font-size', '54'); t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central');
     t.setAttribute('class', 'selo'); t.textContent = e; t.style.pointerEvents = 'none'; svg.appendChild(t); return t;
   }
+  let categoria = L.ler('categoria', 'pop');
+  function montarCategorias(falar) {
+    const c = $('#categorias'); c.innerHTML = '';
+    (window.CATEGORIAS || []).forEach(cat => {
+      const b = document.createElement('button'); b.className = 'cat' + (cat.id === categoria ? ' sel' : '');
+      b.innerHTML = `<span class="ci">${cat.ic}</span>${cat.nome}`;
+      b.onclick = () => { categoria = cat.id; L.guardar('categoria', categoria); L.som.toque(); montarGaleria(); L.falar(cat.falar); };
+      c.appendChild(b);
+    });
+  }
   function montarGaleria() {
-    const g = $('#listaDesenhos'); g.innerHTML = '';
-    DESENHOS.forEach(d => {
+    if (!(window.CATEGORIAS || []).some(c => c.id === categoria)) categoria = 'pop';
+    montarCategorias();
+    const g = $('#listaDesenhos'); g.innerHTML = ''; g.scrollTop = 0;
+    DESENHOS.filter(d => !window.CATEGORIAS || d.cat === categoria).forEach(d => {
       const b = document.createElement('button'); b.className = 'miniatura'; b.innerHTML = svgDe(d);
       aplicar(b.querySelector('svg'), d.id);
       b.onclick = () => { L.som.pop(); abrirPintura(d); };
