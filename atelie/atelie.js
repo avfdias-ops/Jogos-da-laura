@@ -291,18 +291,31 @@
     // linhas de caderno
     c.strokeStyle = '#cfe3ff'; c.lineWidth = 1.2; [15, 70, 125].forEach(y => { c.beginPath(); c.moveTo(-60, y); c.lineTo(160, y); c.stroke(); });
     const paths = TRACOS[seq[k]].map(d => new Path2D(d));
-    c.strokeStyle = feito ? (corT === 'arco' ? '#ff6fb5' : corT) : '#efe4f2'; c.lineWidth = 22; paths.forEach(p => c.stroke(p));
-    if (!feito) {
-      c.fillStyle = '#b79bc4';
-      amostras.forEach(st => st.forEach((p, i) => { if (i % 3 === 0 && !p.ok) { c.beginPath(); c.arc(p.x, p.y, 2.1, 0, 7); c.fill(); } }));
+    if (feito) {
+      const gr = c.createLinearGradient(0, 0, 100, 140);
+      if (corT === 'arco') { ['#ff4f5e', '#ff8c42', '#ffd23f', '#2fbf71', '#3a86ff', '#9b5de5'].forEach((cc, i) => gr.addColorStop(i / 5, cc)); }
+      else { gr.addColorStop(0, corT); gr.addColorStop(1, corT); }
+      c.strokeStyle = 'rgba(0,0,0,.08)'; c.lineWidth = 24; c.save(); c.translate(0, 2.5); paths.forEach(p => c.stroke(p)); c.restore();
+      c.strokeStyle = gr; c.lineWidth = 22; paths.forEach(p => c.stroke(p));
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 5; c.save(); c.translate(-2.5, -2.5); paths.forEach(p => c.stroke(p)); c.restore();
+    } else {
+      c.strokeStyle = '#e9dcf3'; c.lineWidth = 25; paths.forEach(p => c.stroke(p));
+      c.strokeStyle = '#f7f0fc'; c.lineWidth = 19; paths.forEach(p => c.stroke(p));
+      c.fillStyle = '#b48fd0';
+      amostras.forEach(st => st.forEach((p, i) => { if (i % 3 === 0 && !p.ok) { c.beginPath(); c.arc(p.x, p.y, 2.3, 0, 7); c.fill(); } }));
     }
     // tinta da criança
     c.lineWidth = 15;
     for (let i = 1; i < tinta.length; i++) { const a = tinta[i - 1], b = tinta[i]; if (b.novo) continue; c.strokeStyle = corTinta(i); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+    if (!feito) { c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.5)';
+      for (let i = 1; i < tinta.length; i++) { const a = tinta[i - 1], b = tinta[i]; if (b.novo) continue; c.beginPath(); c.moveTo(a.x - 2.5, a.y - 2.5); c.lineTo(b.x - 2.5, b.y - 2.5); c.stroke(); } }
     // pontos de partida
     if (!feito) amostras.forEach((st, i) => {
       if (st.filter(p => p.ok).length / st.length > .8) return;
-      const p = st[0]; c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(p.x, p.y, 8, 0, 7); c.fill();
+      const p = st[0], q = st[Math.min(6, st.length - 1)], an = Math.atan2(q.y - p.y, q.x - p.x);
+      c.fillStyle = '#ffd23f'; c.save(); c.translate(p.x, p.y); c.rotate(an); c.beginPath(); c.moveTo(17, 0); c.lineTo(9, -6); c.lineTo(9, 6); c.closePath(); c.fill(); c.restore();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(p.x, p.y, 10.5, 0, 7); c.fill();
+      c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(p.x, p.y, 8.5, 0, 7); c.fill();
       c.fillStyle = '#fff'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(i + 1, p.x, p.y + .5);
     });
   }
@@ -345,7 +358,9 @@
   /* ================= ARRANQUE ================= */
   $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇';
   $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇'; if (L.vozLigada) L.falar('Voz ligada'); };
-  L.toqueInicial('O Ateliê da Laura', '🎨', 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
+  L.cena('atelie');
+  L.tituloArcoIris(document.querySelector('#menu h1'));
+  L.toqueInicial('O Ateliê da Laura', L.paleta(), 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
     L.ecra('menu'); L.falar('Bem-vinda ao teu ateliê! Queres pintar, desenhar ou escrever?');
   });
 })();
