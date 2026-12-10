@@ -1,8 +1,8 @@
 /* Guarda os jogos para funcionarem sem internet. Primeiro tenta a rede (para receber novidades). */
-const CACHE = 'jogos-laura-v4';
+const CACHE = 'jogos-laura-v5';
 const FICHEIROS = ['/', '/index.html', '/comum.css', '/comum.js', '/arte.js', '/icone-180.png',
   '/aventura/', '/aventura/index.html', '/aventura/aventura.js',
-  '/atelie/', '/atelie/index.html', '/atelie/atelie.js', '/atelie/desenhos.js', '/atelie/desenhos2.js', '/atelie/musica.js'];
+  '/atelie/', '/atelie/index.html', '/atelie/atelie.js', '/atelie/desenhos.js', '/atelie/desenhos2.js', '/atelie/desenhos3.js', '/atelie/musica.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHEIROS)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
