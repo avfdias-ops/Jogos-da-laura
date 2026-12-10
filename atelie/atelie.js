@@ -240,7 +240,7 @@
       lapis.onclick = () => {
         const n = prompt('Que nome ou palavra queres treinar? (só letras)', nomeGuardado());
         if (n == null) return;
-        const limpo = n.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
+        const limpo = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
         if (limpo) { L.guardar('nome', limpo); escolherModo('nome'); }
       };
       $('#tPaleta').appendChild(lapis);
