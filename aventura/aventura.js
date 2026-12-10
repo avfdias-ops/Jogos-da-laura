@@ -77,8 +77,10 @@
     });
     const deco = [['🌳', 4, 70], ['🌷', 22, 96], ['🍄', 60, 96], ['🌻', 96, 72], ['🌳', 80, 44], ['🌼', 40, 44], ['🐌', 20, 44], ['☁️', 15, 8], ['☁️', 62, 10], ['🌈', 92, 14], ['🌲', 3, 40], ['🌺', 50, 72]];
     t.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        <path d="${path}" fill="none" stroke="#c98a4b" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"/>
-        <path d="${path}" fill="none" stroke="#fff3c4" stroke-width="12" stroke-dasharray="2 18" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="${path}" fill="none" stroke="#000" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".08" transform="translate(0 1.2)"/>
+        <path d="${path}" fill="none" stroke="#b9773a" stroke-width="38" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="${path}" fill="none" stroke="#f2c98a" stroke-width="28" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path d="${path}" fill="none" stroke="#fff4d6" stroke-width="10" stroke-dasharray="1 22" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       </svg>` + deco.map(([e, x, y]) => `<div class="deco" style="left:${x}%;top:${y}%">${e}</div>`).join('');
     const atual = Math.min(estrelas.filter(e => e > 0).length, ESTACOES.length - 1);
     ESTACOES.forEach((e, i) => {
@@ -87,7 +89,7 @@
       b.className = `estacao ${e.tipo}` + (ok ? '' : ' fechada') + (i === atual && !estrelas[i] ? ' atual' : '');
       b.style.left = POS[i][0] + '%'; b.style.top = POS[i][1] + '%';
       const s = estrelas[i] || 0;
-      b.innerHTML = `<div class="ic">${ok ? e.ic : '🔒'}</div><div class="st">${s ? '⭐'.repeat(s) : ''}</div>`;
+      b.innerHTML = `<div class="num">${i + 1}</div><div class="ic">${ok ? e.ic : '🔒'}</div><div class="st">${s ? '⭐'.repeat(s) : ''}</div>`;
       b.onclick = () => {
         if (!ok) { L.som.errado(); L.falar('Primeiro acaba a etapa anterior!'); L.animarEl(b, 'abana'); return; }
         L.som.pop(); comecar(i);
@@ -96,11 +98,12 @@
     });
     const lili = document.createElement('div'); lili.id = 'lili';
     const tudo = estrelas.filter(e => e > 0).length >= ESTACOES.length;
-    lili.textContent = tudo ? '🦋' : '🐛';
+    lili.innerHTML = tudo ? L.borboleta() : L.lili(); if (tudo) lili.classList.add('borb');
     const ini = animarPara != null ? animarPara - 1 : atual;
     lili.style.left = POS[Math.max(0, ini)][0] + '%'; lili.style.top = POS[Math.max(0, ini)][1] + '%';
     t.appendChild(lili);
     if (animarPara != null && animarPara < ESTACOES.length) {
+      if (POS[animarPara][0] < POS[Math.max(0, ini)][0]) lili.classList.add('vira');
       setTimeout(() => { lili.style.left = POS[animarPara][0] + '%'; lili.style.top = POS[animarPara][1] + '%'; }, 400);
     }
   }
@@ -118,7 +121,14 @@
     L.falar(est.nome + '!', () => proxima());
   }
   function progresso() {
-    $('#progresso').textContent = Array.from({ length: RONDAS }, (_, k) => k < ronda ? '🌸' : '⚪').join('');
+    const pc = ronda / RONDAS * 100;
+    let m = '';
+    for (let k = 1; k <= RONDAS; k++) m += `<div class="marca" style="left:${k / RONDAS * 100}%">${k <= ronda ? '🌸' : '⚪'}</div>`;
+    const pr = $('#progresso');
+    if (!pr.firstChild) pr.innerHTML = `<div class="pista"><div class="enchido"></div><div class="marcas"></div><div class="mini">${L.lili()}</div></div>`;
+    pr.querySelector('.enchido').style.width = pc + '%';
+    pr.querySelector('.marcas').innerHTML = m;
+    pr.querySelector('.mini').style.left = pc + '%';
   }
   function proxima() {
     bloqueado = false;
@@ -126,7 +136,24 @@
     if (ronda >= RONDAS) return terminar();
     palco.innerHTML = '';
     ({ letra: rLetra, inicial: rInicial, palavra: rPalavra, contar: rContar, cesto: rCesto, somar: rSomar, loja: rLoja })[est.t]();
+    caber();
   }
+  /* encolhe o conteúdo quando não cabe no ecrã (iPad com barras do Safari) */
+  function caber() {
+    const filhos = Array.prototype.filter.call(palco.children, c => c.id !== 'bolhas');
+    if (!filhos.length) return;
+    filhos.forEach(c => c.style.zoom = '');
+    palco.classList.add('medir');
+    const disp = palco.clientHeight;
+    for (let z = 1, k = 0; k < 9; k++) {
+      const a = filhos[0].getBoundingClientRect().top, b = filhos[filhos.length - 1].getBoundingClientRect().bottom;
+      const prim = palco.getBoundingClientRect();
+      if (a >= prim.top - 1 && b <= prim.bottom + 1 && b - a <= disp) break;
+      z -= .05; filhos.forEach(c => c.style.zoom = z);
+    }
+    palco.classList.remove('medir');
+  }
+  window.addEventListener('resize', () => { if ($('#jogo').classList.contains('ativo')) caber(); });
   function acertou() {
     if (bloqueado) return; bloqueado = true;
     ronda++; progresso();
@@ -142,8 +169,8 @@
     const antes = estrelas[est.i] || 0;
     estrelas[est.i] = Math.max(antes, s); L.guardar('aventura_estrelas', estrelas);
     const ultima = est.i === ESTACOES.length - 1 && !antes;
-    $('#fimEstrelas').textContent = '⭐'.repeat(s) + '☆'.repeat(3 - s);
-    $('#fimEmo').textContent = ultima ? '🦋' : L.escolher(['🐛', '🌸', '🏆', '🦄', '🎁']);
+    $('#fimEstrelas').innerHTML = [0, 1, 2].map(k => `<span class="${k < s ? '' : 'vazia'}" style="animation-delay:${.3 + k * .35}s">⭐</span>`).join('');
+    $('#fimEmo').innerHTML = ultima ? L.borboleta() : L.lili({ feliz: true });
     $('#fimTxt').textContent = ultima ? 'A Lili virou borboleta!' : 'Etapa completa!';
     L.ecra('fim'); L.som.fanfarra(); L.confetis(200);
     L.falar(ultima ? 'Conseguiste! A Lili transformou-se numa linda borboleta! És uma campeã!' : (s === 3 ? 'Três estrelas! És uma campeã!' : 'Muito bem! Ganhaste ' + s + (s === 1 ? ' estrela!' : ' estrelas!')));
@@ -167,11 +194,22 @@
       e.style.animationDelay = (-Math.random() * 4) + 's';
       e.onclick = () => {
         if (bloqueado) return;
-        if (l === alvo) { L.som.pop(); e.classList.add('rebenta'); L.falar(NOME[l] + ', de ' + ex[1] + '!'); bloqueado = true; setTimeout(() => { bloqueado = false; acertou(); }, 1100); }
+        if (l === alvo) { L.som.pop(); salpicos(e); e.classList.add('rebenta'); L.falar(NOME[l] + ', de ' + ex[1] + '!'); bloqueado = true; setTimeout(() => { bloqueado = false; acertou(); }, 1100); }
         else { errou(e); }
       };
       b.appendChild(e);
     });
+  }
+  function salpicos(e) {
+    const r = e.getBoundingClientRect(), pr = palco.getBoundingClientRect(), cor = getComputedStyle(e).getPropertyValue('--c');
+    for (let k = 0; k < 10; k++) {
+      const g = document.createElement('div'); g.className = 'gota'; g.style.background = cor;
+      g.style.left = (r.left + r.width / 2 - pr.left) + 'px'; g.style.top = (r.top + r.height / 2 - pr.top) + 'px';
+      palco.appendChild(g); void g.offsetWidth;
+      const a = k / 10 * Math.PI * 2, d = 70 + Math.random() * 50;
+      g.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.3)`; g.style.opacity = '0';
+      setTimeout(() => g.remove(), 700);
+    }
   }
   let ultimaPal = null;
   function rInicial() {
@@ -292,7 +330,7 @@
     const moedas = [];
     if (est.moedas.includes(2)) { for (let k = 0; k < 4; k++) moedas.push(2); for (let k = 0; k < 3; k++) moedas.push(1); }
     else for (let k = 0; k < 6; k++) moedas.push(1);
-    palco.innerHTML = `<div class="balcao pop"><div class="produto">${p[0]}<div class="etiqueta">${preco} €</div></div>
+    palco.innerHTML = `<div class="toldo"></div><div class="balcao pop"><div class="produto">${p[0]}<div class="etiqueta">${preco} €</div></div>
         <div class="cliente"><div class="ani">🧑‍🍳</div><div class="balao" id="lojista">${preco} euros!</div></div></div>
       <div class="mesa" id="mesa"></div>
       <div class="linha"><div class="carteira" id="cart"></div><div class="contador" id="tot">0 €</div><button class="btn-grande" id="pagar">Pagar 💳</button></div>`;
@@ -321,7 +359,9 @@
   $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇';
   $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇'; if (L.vozLigada) L.falar('Voz ligada'); };
   window.addEventListener('resize', () => { if ($('#mapa').classList.contains('ativo')) desenharMapa(); });
-  L.toqueInicial('A Aventura da Lili', '🐛', 'linear-gradient(180deg,#8fd3ff,#7fd66b)', () => {
+  L.cena('prado'); L.cena('jogo');
+  $('#fim').insertAdjacentHTML('afterbegin', L.raios('#fff'));
+  L.toqueInicial('A Aventura da Lili', L.lili(), 'linear-gradient(180deg,#8fd3ff,#7fd66b)', () => {
     abrirMapa();
     const feitas = estrelas.filter(e => e > 0).length;
     L.falar(feitas === 0 ? 'Olá! Eu sou a Lili, a lagartinha. Ajuda-me a atravessar o mundo mágico das letras e dos números! Toca na primeira bolinha.' : 'Olá outra vez! Vamos continuar a aventura?');

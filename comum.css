@@ -28,3 +28,76 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none
 .sem-gap .mesa>*{margin:5px}.sem-gap .carteira>*{margin:6px}.sem-gap #fim>*{margin:10px 0}
 .sem-gap #menu>*{margin:0 0 8px}.sem-gap .cartas>*{margin:12px}.sem-gap .paleta>*{margin:5px}
 .sem-gap .selos>*{margin:3px}.sem-gap .direita>*{margin-left:10px}.sem-gap .modos>*{margin:0 5px}
+
+/* ================= Visual 2.0 (dez 2026) ================= */
+body{font-family:"Baloo 2","Chalkboard SE","Comic Sans MS",ui-rounded,system-ui,-apple-system,sans-serif}
+/* cenário de fundo, por trás dos ecrãs */
+.cena{position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:0}
+.ecra,.inicio-toque{z-index:2}
+.cena-prado,.cena-jogo{background:linear-gradient(180deg,#7cc8ff 0%,#b5e3ff 45%,#e4f7ff 70%)}
+.cena-jogo{background:linear-gradient(180deg,#bfe6ff 0%,#e8f6ff 45%,#fff5fb 80%)}
+.cena .sol{position:absolute;right:4%;top:3%;width:160px;height:160px;-webkit-animation:gira 40s linear infinite;animation:gira 40s linear infinite}
+.cena-jogo .sol{width:120px;height:120px;opacity:.8}
+.cena .sol svg,.nuvem-a svg,.raios svg{width:100%;height:100%;display:block}
+.nuvem-a{position:absolute;left:-20%;opacity:.95;-webkit-animation:nuvem 60s linear infinite;animation:nuvem 60s linear infinite}
+.nuvem-a.n1{-webkit-animation-delay:-12s;animation-delay:-12s}
+.nuvem-a.n2{-webkit-animation-duration:80s;animation-duration:80s;-webkit-animation-delay:-50s;animation-delay:-50s}
+.nuvem-a.n3{-webkit-animation-duration:95s;animation-duration:95s;-webkit-animation-delay:-30s;animation-delay:-30s;opacity:.8}
+@-webkit-keyframes nuvem{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(130vw)}}
+@keyframes nuvem{from{transform:translateX(0)}to{transform:translateX(130vw)}}
+@-webkit-keyframes gira{to{-webkit-transform:rotate(360deg)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.colinas{position:absolute;left:0;bottom:0;width:100%;height:34%}
+.colinas.baixas{height:16%;opacity:.9}
+.brilho{position:absolute;width:14px;height:14px;-webkit-animation:cintila 3s ease-in-out infinite;animation:cintila 3s ease-in-out infinite}
+.brilho:before,.brilho:after{content:"";position:absolute;left:6px;top:0;width:2px;height:14px;background:#fff;border-radius:2px}
+.brilho:after{-webkit-transform:rotate(90deg);transform:rotate(90deg)}
+@-webkit-keyframes cintila{0%,100%{opacity:0;-webkit-transform:scale(.3) rotate(0)}50%{opacity:1;-webkit-transform:scale(1.2) rotate(45deg)}}
+@keyframes cintila{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.cena-atelie{background:#fff3f8}
+.bolinhas-fundo{position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(#ffd6e9 18%,transparent 20%),radial-gradient(#e3f1ff 18%,transparent 20%);background-size:56px 56px;background-position:0 0,28px 28px;opacity:.9}
+.bandeirinhas{position:absolute;top:0;left:0;width:100%;height:60px}
+body[data-ecra] .bandeirinhas{display:none}
+body[data-ecra=menu] .bandeirinhas{display:block}
+.mancha{position:absolute;border-radius:50% 46% 54% 44%;opacity:.35}
+.mancha.m1{left:-60px;bottom:-60px;width:260px;height:220px;background:#ffd23f}
+.mancha.m2{right:-50px;bottom:-70px;width:240px;height:240px;background:#4cc9f0}
+.mancha.m3{left:-80px;top:40%;width:160px;height:180px;background:#ff8cc6}
+.mancha.m4{right:-60px;top:30%;width:150px;height:160px;background:#b5e655}
+.cena-atelie .brilho:before,.cena-atelie .brilho:after{background:#ffc94d}
+
+/* transição suave entre ecrãs */
+.ecra.entra{-webkit-animation:entra .38s cubic-bezier(.2,1.2,.4,1);animation:entra .38s cubic-bezier(.2,1.2,.4,1)}
+@-webkit-keyframes entra{from{opacity:0;-webkit-transform:scale(.94) translateY(16px)}to{opacity:1;-webkit-transform:none}}
+@keyframes entra{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:none}}
+
+/* botões com brilho */
+.btn-redondo{background:linear-gradient(180deg,#fff 0%,#fff 55%,#f1e8ff 100%);border:3px solid #fff;box-shadow:0 5px 0 #cdb8ea,0 9px 14px rgba(70,40,120,.18);position:relative;text-decoration:none}
+.btn-redondo:active{box-shadow:0 1px 0 #cdb8ea,0 3px 6px rgba(70,40,120,.18)}
+.btn-grande{position:relative;overflow:hidden;background:linear-gradient(180deg,#7ee07f 0%,#45c24f 50%,#2f9e44 100%);border:3px solid #a8f0a0;box-shadow:0 7px 0 #1f6e2f,0 12px 18px rgba(31,110,47,.3);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn-grande:before{content:"";position:absolute;left:8%;right:8%;top:4px;height:38%;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.05))}
+.btn-grande:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:rgba(255,255,255,.35);-webkit-transform:skewX(-20deg);transform:skewX(-20deg);-webkit-animation:reluz 3.2s ease-in-out infinite;animation:reluz 3.2s ease-in-out infinite}
+@-webkit-keyframes reluz{0%,60%{-webkit-transform:translateX(0) skewX(-20deg)}100%{-webkit-transform:translateX(560%) skewX(-20deg)}}
+@keyframes reluz{0%,60%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(560%) skewX(-20deg)}}
+.estrelas{background:linear-gradient(180deg,#fff,#fff6d6);border:3px solid #fff;box-shadow:0 5px 0 #f0c94a,0 8px 14px rgba(0,0,0,.12)}
+
+/* letras do título que saltam */
+.salta{display:inline-block;-webkit-animation:salta 2.4s ease-in-out infinite;animation:salta 2.4s ease-in-out infinite}
+.esp{display:inline-block;width:.3em}
+@-webkit-keyframes salta{0%,70%,100%{-webkit-transform:translateY(0)}80%{-webkit-transform:translateY(-.18em) rotate(-4deg)}90%{-webkit-transform:translateY(0) scale(1.05,.95)}}
+@keyframes salta{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-.18em) rotate(-4deg)}90%{transform:translateY(0) scale(1.05,.95)}}
+
+/* raios de festa a rodar */
+.raios{position:absolute;left:50%;top:50%;width:1400px;height:1400px;margin:-700px 0 0 -700px;pointer-events:none;z-index:-1}
+.lili-svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* ecrã "Toca para começar" */
+.inicio-toque{overflow:hidden}
+.inicio-toque .heroi{width:max(200px,min(34vw,320px));height:max(140px,min(24vw,220px));position:relative}
+.inicio-toque .tit{font-size:max(40px,min(7vw,72px));font-weight:800;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.15);text-align:center;line-height:1.05}
+.inicio-toque .btn-grande{font-size:44px;padding:16px 50px;-webkit-animation:respira 1.6s ease-in-out infinite;animation:respira 1.6s ease-in-out infinite}
+@-webkit-keyframes respira{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.07)}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* elogio: balão com estrela */
+.elogio{background:linear-gradient(180deg,#fff,#fff0f7);padding:10px 36px 6px;border-radius:40px;border:5px solid #ffb3d6;box-shadow:0 10px 0 #ff8cc6,0 18px 30px rgba(214,51,122,.3);text-shadow:none;color:#ff3d8f}

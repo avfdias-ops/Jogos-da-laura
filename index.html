@@ -12,34 +12,51 @@
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Jogos da Laura</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="comum.css">
 <style>
-body{background:linear-gradient(170deg,#ff9fd0 0%,#ffd1e8 40%,#fff1c9 100%)}
-#casa{justify-content:center;gap:max(16px,min(4vh,40px))}
-h1{margin:0;font-size:max(46px,min(9vw,92px));color:#fff;text-shadow:0 6px 0 #e0408a,0 12px 20px rgba(0,0,0,.15);text-align:center;line-height:1.05}
-.sub{font-size:max(24px,min(4vw,36px));font-weight:800;color:#b5306f}
-.jogos{display:flex;gap:max(18px,min(4vw,44px));flex-wrap:wrap;justify-content:center}
-a.jogo{width:max(250px,min(36vw,360px));height:max(260px,min(38vw,370px));border-radius:44px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 0 rgba(0,0,0,.18);text-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .08s}
-a.jogo:active{transform:translateY(7px);box-shadow:0 5px 0 rgba(0,0,0,.18)}
-.jogo .ic{font-size:max(100px,min(16vw,160px));line-height:1}
-.jogo b{font-size:max(30px,min(4.6vw,44px));text-align:center;line-height:1.05}
-.jogo span{font-size:max(18px,min(2.6vw,24px));font-weight:700;opacity:.95}
-.nuvem{position:fixed;font-size:70px;opacity:.9;pointer-events:none}
+#casa{justify-content:center}
+.sem-gap #casa>*{margin:8px 0}
+h1{margin:0 0 4px;font-size:max(50px,min(9.5vw,100px));font-weight:800;text-align:center;line-height:1.05;-webkit-text-stroke:0;text-shadow:0 5px 0 #fff,0 9px 0 rgba(120,60,140,.18),0 14px 22px rgba(0,0,0,.12)}
+.sub{font-size:max(24px,min(3.8vw,36px));font-weight:800;color:#fff;background:linear-gradient(180deg,#ff7fb8,#ff4f9a);padding:2px 26px 0;border-radius:30px;box-shadow:0 5px 0 #c42a6d;margin-bottom:max(16px,min(4vh,36px))}
+.jogos{display:flex;flex-wrap:wrap;justify-content:center}
+.jogos>a{margin:0 max(8px,min(1.6vw,16px)) 20px}
+a.jogo{position:relative;overflow:hidden;width:max(220px,min(29vw,300px));height:max(250px,min(36vw,330px));border-radius:46px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:22px;border:6px solid rgba(255,255,255,.85);text-shadow:0 3px 0 rgba(0,0,0,.2);-webkit-transition:-webkit-transform .1s;transition:transform .1s}
+a.jogo:active{-webkit-transform:translateY(7px) scale(.98);transform:translateY(7px) scale(.98)}
+a.jogo:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));-webkit-transform:skewX(-20deg);transform:skewX(-20deg);-webkit-animation:reluz 4s ease-in-out infinite;animation:reluz 4s ease-in-out infinite}
+.j1{background:linear-gradient(180deg,#78ccff 0%,#b8ecff 55%,#6cd35e 56%,#3fae43 100%);box-shadow:0 12px 0 #2a8a34,0 22px 30px rgba(0,80,40,.25)}
+.j2{background:linear-gradient(160deg,#ffb0d6 0%,#ff7fb8 50%,#ff9d4d 100%);box-shadow:0 12px 0 #d0527d,0 22px 30px rgba(150,30,80,.25)}
+.j2:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(rgba(255,255,255,.25) 16%,transparent 18%);background-size:34px 34px}
+.arte{position:absolute;left:8%;right:8%;top:8%;bottom:34%}
+.arte .lili-svg{width:100%;height:100%}
+.arte svg{width:100%;height:100%;display:block}
+.j2 .arte{-webkit-animation:flutua 3s ease-in-out infinite;animation:flutua 3s ease-in-out infinite}
+.jogo b{position:relative;font-size:max(30px,min(4.4vw,44px));text-align:center;line-height:1.02;font-weight:800}
+.jogo span{position:relative;font-size:max(17px,min(2.3vw,22px));font-weight:800;background:rgba(255,255,255,.95);color:#7a3d8c;text-shadow:none;border-radius:20px;padding:2px 14px 0;margin-top:6px}
+.j3{background:linear-gradient(180deg,#ffe29a 0%,#ffc2a8 30%,#5fd3e8 58%,#1fa2c8 100%);box-shadow:0 12px 0 #137a99,0 22px 30px rgba(10,80,110,.25)}
+.j3 .arte{-webkit-animation:flutua 3.4s ease-in-out infinite;animation:flutua 3.4s ease-in-out infinite}
+.jogo b{font-size:max(26px,min(3.6vw,38px))}
+.chao-flor{position:absolute;bottom:34%;width:30px;height:30px}
 </style>
 </head>
 <body>
-<div class="nuvem flutua" style="left:4%;top:8%">☁️</div>
-<div class="nuvem flutua" style="right:6%;top:14%;animation-delay:-1.5s">🌈</div>
-<div class="nuvem flutua" style="left:8%;bottom:6%;animation-delay:-.8s">🌷</div>
-<div class="nuvem flutua" style="right:8%;bottom:8%;animation-delay:-2.2s">🦄</div>
 <section class="ecra ativo" id="casa">
-  <h1>Jogos da Laura</h1>
+  <h1 id="titulo">Jogos da Laura</h1>
   <div class="sub">Escolhe um jogo! 💖</div>
   <div class="jogos">
-    <a class="jogo" href="aventura/" style="background:linear-gradient(160deg,#6fd3ff,#2f9e44)"><div class="ic flutua">🐛</div><b>A Aventura da Lili</b><span>🔤 letras e números 🔢</span></a>
-    <a class="jogo" href="atelie/" style="background:linear-gradient(160deg,#ff8cc6,#f08c00)"><div class="ic flutua" style="animation-delay:-1.5s">🎨</div><b>O Ateliê</b><span>🖍️ pintar e escrever ✍️</span></a>
+    <a class="jogo j1" href="aventura/"><div class="arte" id="arteLili"></div><b>A Aventura da Lili</b><span>🔤 letras e números 🔢</span></a>
+    <a class="jogo j2" href="atelie/"><div class="arte" id="artePaleta"></div><b>O Ateliê</b><span>🖍️ pintar e escrever ✍️</span></a>
+    <a class="jogo j3" href="https://ilha-do-saber-mu.vercel.app/" title="Português, Matemática e Estudo do Meio"><div class="arte"><svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="34" r="20" fill="#fff3a8"/><circle cx="160" cy="34" r="14" fill="#ffd23f"/><ellipse cx="100" cy="128" rx="78" ry="14" fill="#0e8fb5" opacity=".35"/><path d="M30 126 Q100 82 170 126 Z" fill="#ffe0a1"/><path d="M30 126 Q100 96 170 126 Z" fill="#f7c873"/><path d="M98 120 Q92 84 106 52" stroke="#a4673a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M98 120 Q92 84 106 52" stroke="#c98b55" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/><g fill="#2fbf71"><path d="M106 52 Q80 38 60 56 Q84 48 106 56Z"/><path d="M106 52 Q132 36 152 54 Q128 46 106 56Z"/><path d="M106 52 Q92 26 70 28 Q92 36 104 56Z"/><path d="M106 52 Q120 24 142 26 Q120 36 108 56Z"/></g><circle cx="104" cy="58" r="4" fill="#8a4b2a"/><circle cx="112" cy="57" r="4" fill="#8a4b2a"/><text x="62" y="118" font-size="20">📚</text><text x="126" y="118" font-size="18">⭐</text><path d="M14 142 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></svg></div><b>Ilha do Saber</b><span>🏝️ aprender a brincar 📚</span></a>
   </div>
 </section>
 <script src="comum.js"></script>
+<script src="arte.js"></script>
+<script>
+Laura.cena('prado');
+Laura.tituloArcoIris(document.getElementById('titulo'));
+document.getElementById('arteLili').innerHTML = Laura.lili();
+document.getElementById('artePaleta').innerHTML = Laura.paleta();
+</script>
 </body>
 </html>

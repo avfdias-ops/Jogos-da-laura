@@ -1,10 +1,10 @@
-/* O Ateliê da Laura: pintar, desenhar e escrever (traçar) */
+/* O Ateli\u00ea da Laura: pintar, desenhar e escrever (tra\u00e7ar) */
 (function () {
   const L = window.Laura;
   const $ = s => document.querySelector(s);
   const CORES = ['#ff4f5e', '#ff8c42', '#ffd23f', '#b5e655', '#2fbf71', '#4cc9f0', '#3a86ff', '#9b5de5', '#ff6fb5', '#ffc4dd', '#c08552', '#ffffff', '#9aa0a6', '#3b2a59'];
   const NOMES_COR = { '#ff4f5e': 'vermelho', '#ff8c42': 'cor de laranja', '#ffd23f': 'amarelo', '#b5e655': 'verde-claro', '#2fbf71': 'verde', '#4cc9f0': 'azul-claro', '#3a86ff': 'azul', '#9b5de5': 'roxo', '#ff6fb5': 'cor de rosa', '#ffc4dd': 'rosa-claro', '#c08552': 'castanho', '#ffffff': 'branco', '#9aa0a6': 'cinzento', '#3b2a59': 'preto' };
-  const SELOS = ['⭐', '💖', '🌸', '🦋', '✨', '🎀', '🌈', '🍭', '🐞', '👑', '🌟', '🍓', '🐱', '🦄'];
+  const SELOS = ['\u2b50', '\ud83d\udc96', '\ud83c\udf38', '\ud83e\udd8b', '\u2728', '\ud83c\udf80', '\ud83c\udf08', '\ud83c\udf6d', '\ud83d\udc1e', '\ud83d\udc51', '\ud83c\udf1f', '\ud83c\udf53', '\ud83d\udc31', '\ud83e\udd84'];
 
   function ir(id) { L.calar(); L.ecra(id); if (id === 'galeria') montarGaleria(); if (id === 'desenhar') abrirDesenho(); if (id === 'tracar') abrirTracar(); }
   document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
@@ -19,7 +19,7 @@
     <pattern id="bolinhas" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ffc4dd"/><circle cx="9" cy="9" r="4.5" fill="#fff"/></pattern>
     <pattern id="riscas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#b8e6ff"/><rect width="8" height="16" fill="#fff"/></pattern>
   </defs>`;
-  const ESPECIAIS = [['url(#arco)', 'linear-gradient(135deg,#ff4f5e,#ffd23f,#2fbf71,#3a86ff,#9b5de5)', 'arco-íris'], ['url(#bolinhas)', 'radial-gradient(circle,#fff 30%,#ffc4dd 32%) 0 0/16px 16px', 'bolinhas'], ['url(#riscas)', 'repeating-linear-gradient(45deg,#b8e6ff 0 6px,#fff 6px 12px)', 'riscas']];
+  const ESPECIAIS = [['url(#arco)', 'linear-gradient(135deg,#ff4f5e,#ffd23f,#2fbf71,#3a86ff,#9b5de5)', 'arco-\u00edris'], ['url(#bolinhas)', 'radial-gradient(circle,#fff 30%,#ffc4dd 32%) 0 0/16px 16px', 'bolinhas'], ['url(#riscas)', 'repeating-linear-gradient(45deg,#b8e6ff 0 6px,#fff 6px 12px)', 'riscas']];
   let pinturas = L.ler('pinturas', {});
   let atual = null, corP = CORES[0], seloP = null, hist = [];
   const svgDe = (d, mini) => `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${DEFS}${d.svg}</svg>`;
@@ -86,7 +86,7 @@
     const pal = $('#pPaleta');
     montarPaleta(pal, c => { corP = c; seloP = null; $('#pSelos').classList.remove('ver'); }, ESPECIAIS);
     corP = CORES[0];
-    const bs = document.createElement('button'); bs.className = 'ferr'; bs.textContent = '⭐';
+    const bs = document.createElement('button'); bs.className = 'ferr'; bs.textContent = '\u2b50';
     bs.onclick = () => { pal.querySelectorAll('.cor,.ferr').forEach(x => x.classList.remove('sel')); bs.classList.add('sel'); $('#pSelos').classList.add('ver'); seloP = seloP || SELOS[0]; $('#pSelos button').classList.add('sel'); L.som.toque(); L.falar('Autocolantes! Toca no desenho para colar.'); };
     pal.appendChild(bs);
     montarSelos($('#pSelos'), s => seloP = s);
@@ -112,7 +112,7 @@
   function verificarCompleto(svg) {
     const rs = [...svg.querySelectorAll('.r')];
     const pintadas = rs.filter(r => r.style.fill && r.style.fill !== 'rgb(255, 255, 255)' && r.style.fill !== '#ffffff').length;
-    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Que obra de arte tão bonita!'); }
+    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Que obra de arte t\u00e3o bonita!'); }
   }
   $('#pVoltar').onclick = () => { L.som.toque(); guardarPintura(); ir('galeria'); };
   $('#pDesfazer').onclick = () => {
@@ -151,10 +151,10 @@
     const pal = $('#dPaleta');
     if (pal.children.length) return;
     montarPaleta(pal, c => { corD = c; if (ferr !== 'pincel') escolherFerr('pincel'); });
-    const fs = [['pincel', '🖌️'], ['arco', '🌈'], ['brilho', '✨'], ['selo', '⭐'], ['borracha', '🧽']];
+    const fs = [['pincel', '\ud83d\udd8c\ufe0f'], ['arco', '\ud83c\udf08'], ['brilho', '\u2728'], ['selo', '\u2b50'], ['borracha', '\ud83e\uddfd']];
     fs.forEach(([f, ic]) => {
       const b = document.createElement('button'); b.className = 'ferr' + (f === 'pincel' ? ' sel' : ''); b.dataset.f = f; b.textContent = ic;
-      b.onclick = () => { L.som.toque(); escolherFerr(f); L.falar({ pincel: 'Pincel', arco: 'Pincel arco-íris!', brilho: 'Estrelinhas!', selo: 'Autocolantes!', borracha: 'Borracha' }[f]); };
+      b.onclick = () => { L.som.toque(); escolherFerr(f); L.falar({ pincel: 'Pincel', arco: 'Pincel arco-\u00edris!', brilho: 'Estrelinhas!', selo: 'Autocolantes!', borracha: 'Borracha' }[f]); };
       pal.appendChild(b);
     });
     [8, 16, 30].forEach(s => {
@@ -201,7 +201,7 @@
     const d = devicePixelRatio || 1, w = tam * d;
     if (ferr === 'brilho') {
       const dist = Math.hypot(x1 - x0, y1 - y0);
-      if (dist < w * 1.2 && dist > .5) return; // espaçar as estrelas
+      if (dist < w * 1.2 && dist > .5) return; // espa\u00e7ar as estrelas
       estrela(x1 + (Math.random() - .5) * w, y1 + (Math.random() - .5) * w, w * (.6 + Math.random() * .6), `hsl(${Math.random() * 360},95%,60%)`);
       if (Math.random() < .3) L.som.pincel(); ultimo = [x1, y1]; return;
     }
@@ -213,9 +213,9 @@
   $('#dDesfazer').onclick = () => { const im = desfazer.pop(); if (im) { tx.putImageData(im, 0, 0); L.som.toque(); try { L.guardar('desenho', tela.toDataURL('image/jpeg', .7)); } catch (e) {} } };
   $('#dLimpar').onclick = () => { guardarDesfazer(); tx.fillStyle = '#fff'; tx.fillRect(0, 0, tela.width, tela.height); L.som.toque(); L.falar('Folha nova!'); L.guardar('desenho', null); };
 
-  /* ================= ESCREVER (traçar) ================= */
-  const NOME_L = { A: 'á', B: 'bê', C: 'cê', D: 'dê', E: 'é', F: 'éfe', G: 'guê', H: 'agá', I: 'i', J: 'jota', K: 'capa', L: 'éle', M: 'éme', N: 'éne', O: 'ó', P: 'pê', Q: 'quê', R: 'érre', S: 'ésse', T: 'tê', U: 'u', V: 'vê', W: 'dâblio', X: 'xis', Y: 'ípsilon', Z: 'zê' };
-  const EXEMPLO = { A: 'abelha', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'flor', G: 'gato', H: 'hipopótamo', I: 'ilha', J: 'joaninha', K: 'kiwi', L: 'lua', M: 'maçã', N: 'nuvem', O: 'ovo', P: 'pato', Q: 'queijo', R: 'rato', S: 'sol', T: 'tartaruga', U: 'uva', V: 'vaca', W: 'web', X: 'xilofone', Y: 'iate', Z: 'zebra' };
+  /* ================= ESCREVER (tra\u00e7ar) ================= */
+  const NOME_L = { A: '\u00e1', B: 'b\u00ea', C: 'c\u00ea', D: 'd\u00ea', E: '\u00e9', F: '\u00e9fe', G: 'gu\u00ea', H: 'ag\u00e1', I: 'i', J: 'jota', K: 'capa', L: '\u00e9le', M: '\u00e9me', N: '\u00e9ne', O: '\u00f3', P: 'p\u00ea', Q: 'qu\u00ea', R: '\u00e9rre', S: '\u00e9sse', T: 't\u00ea', U: 'u', V: 'v\u00ea', W: 'd\u00e2blio', X: 'xis', Y: '\u00edpsilon', Z: 'z\u00ea' };
+  const EXEMPLO = { A: 'abelha', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'flor', G: 'gato', H: 'hipop\u00f3tamo', I: 'ilha', J: 'joaninha', K: 'kiwi', L: 'lua', M: 'ma\u00e7\u00e3', N: 'nuvem', O: 'ovo', P: 'pato', Q: 'queijo', R: 'rato', S: 'sol', T: 'tartaruga', U: 'uva', V: 'vaca', W: 'web', X: 'xilofone', Y: 'iate', Z: 'zebra' };
   const quadro = $('#quadro'), qx = quadro.getContext('2d');
   let modo = 'nome', seq = [], k = 0, amostras = [], tinta = [], corT = '#ff6fb5', feito = false, escala = 1, ox = 0, oy = 0, apontador = null, ultimoT = null;
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -236,11 +236,11 @@
     if (!$('#tPaleta').children.length) {
       montarPaleta($('#tPaleta'), c => { corT = c; desenharQuadro(); }, ESPECIAIS.slice(0, 1).map(e => ['arco', e[1], e[2]]));
       const sel = $('#tPaleta').children[8]; $('#tPaleta').querySelectorAll('.cor').forEach(x => x.classList.remove('sel')); sel.classList.add('sel');
-      const lapis = document.createElement('button'); lapis.className = 'ferr'; lapis.textContent = '✏️'; lapis.title = 'Mudar o nome (para os pais)';
+      const lapis = document.createElement('button'); lapis.className = 'ferr'; lapis.textContent = '\u270f\ufe0f'; lapis.title = 'Mudar o nome (para os pais)';
       lapis.onclick = () => {
-        const n = prompt('Que nome ou palavra queres treinar? (só letras)', nomeGuardado());
+        const n = prompt('Que nome ou palavra queres treinar? (s\u00f3 letras)', nomeGuardado());
         if (n == null) return;
-        const limpo = n.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
+        const limpo = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
         if (limpo) { L.guardar('nome', limpo); escolherModo('nome'); }
       };
       $('#tPaleta').appendChild(lapis);
@@ -260,7 +260,7 @@
   }
   function falarLetra() {
     const c = seq[k];
-    if (/\d/.test(c)) L.falar('O número ' + c + '. Segue os pontinhos com o dedo.');
+    if (/\d/.test(c)) L.falar('O n\u00famero ' + c + '. Segue os pontinhos com o dedo.');
     else if (modo === 'nome' && k === 0) L.falar(`Vamos escrever ${seq.join('')}! Primeiro, a letra ${NOME_L[c]}.`);
     else L.falar(`A letra ${NOME_L[c]}, de ${modo === 'nome' ? seq.join('').toLowerCase() : EXEMPLO[c]}.`);
   }
@@ -291,18 +291,31 @@
     // linhas de caderno
     c.strokeStyle = '#cfe3ff'; c.lineWidth = 1.2; [15, 70, 125].forEach(y => { c.beginPath(); c.moveTo(-60, y); c.lineTo(160, y); c.stroke(); });
     const paths = TRACOS[seq[k]].map(d => new Path2D(d));
-    c.strokeStyle = feito ? (corT === 'arco' ? '#ff6fb5' : corT) : '#efe4f2'; c.lineWidth = 22; paths.forEach(p => c.stroke(p));
-    if (!feito) {
-      c.fillStyle = '#b79bc4';
-      amostras.forEach(st => st.forEach((p, i) => { if (i % 3 === 0 && !p.ok) { c.beginPath(); c.arc(p.x, p.y, 2.1, 0, 7); c.fill(); } }));
+    if (feito) {
+      const gr = c.createLinearGradient(0, 0, 100, 140);
+      if (corT === 'arco') { ['#ff4f5e', '#ff8c42', '#ffd23f', '#2fbf71', '#3a86ff', '#9b5de5'].forEach((cc, i) => gr.addColorStop(i / 5, cc)); }
+      else { gr.addColorStop(0, corT); gr.addColorStop(1, corT); }
+      c.strokeStyle = 'rgba(0,0,0,.08)'; c.lineWidth = 24; c.save(); c.translate(0, 2.5); paths.forEach(p => c.stroke(p)); c.restore();
+      c.strokeStyle = gr; c.lineWidth = 22; paths.forEach(p => c.stroke(p));
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 5; c.save(); c.translate(-2.5, -2.5); paths.forEach(p => c.stroke(p)); c.restore();
+    } else {
+      c.strokeStyle = '#e9dcf3'; c.lineWidth = 25; paths.forEach(p => c.stroke(p));
+      c.strokeStyle = '#f7f0fc'; c.lineWidth = 19; paths.forEach(p => c.stroke(p));
+      c.fillStyle = '#b48fd0';
+      amostras.forEach(st => st.forEach((p, i) => { if (i % 3 === 0 && !p.ok) { c.beginPath(); c.arc(p.x, p.y, 2.3, 0, 7); c.fill(); } }));
     }
-    // tinta da criança
+    // tinta da crian\u00e7a
     c.lineWidth = 15;
     for (let i = 1; i < tinta.length; i++) { const a = tinta[i - 1], b = tinta[i]; if (b.novo) continue; c.strokeStyle = corTinta(i); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+    if (!feito) { c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.5)';
+      for (let i = 1; i < tinta.length; i++) { const a = tinta[i - 1], b = tinta[i]; if (b.novo) continue; c.beginPath(); c.moveTo(a.x - 2.5, a.y - 2.5); c.lineTo(b.x - 2.5, b.y - 2.5); c.stroke(); } }
     // pontos de partida
     if (!feito) amostras.forEach((st, i) => {
       if (st.filter(p => p.ok).length / st.length > .8) return;
-      const p = st[0]; c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(p.x, p.y, 8, 0, 7); c.fill();
+      const p = st[0], q = st[Math.min(6, st.length - 1)], an = Math.atan2(q.y - p.y, q.x - p.x);
+      c.fillStyle = '#ffd23f'; c.save(); c.translate(p.x, p.y); c.rotate(an); c.beginPath(); c.moveTo(17, 0); c.lineTo(9, -6); c.lineTo(9, 6); c.closePath(); c.fill(); c.restore();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(p.x, p.y, 10.5, 0, 7); c.fill();
+      c.fillStyle = '#2fbf71'; c.beginPath(); c.arc(p.x, p.y, 8.5, 0, 7); c.fill();
       c.fillStyle = '#fff'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(i + 1, p.x, p.y + .5);
     });
   }
@@ -319,7 +332,7 @@
       const fim = k === seq.length - 1;
       if (modo === 'nome') {
         topo(); $('#palavraTopo').children[k].className = 'feita';
-        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${seq.join('')}! Escreveste ${seq.join('')}! Fantástico!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
+        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${seq.join('')}! Escreveste ${seq.join('')}! Fant\u00e1stico!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
         else { L.falar(L.escolher(['Boa!', 'Muito bem!', 'Isso!', 'Linda letra!'])); setTimeout(avancar, 1400); }
       } else { L.elogiar(() => setTimeout(avancar, 400)); }
     }
@@ -343,9 +356,11 @@
   });
 
   /* ================= ARRANQUE ================= */
-  $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇';
-  $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇'; if (L.vozLigada) L.falar('Voz ligada'); };
-  L.toqueInicial('O Ateliê da Laura', '🎨', 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
-    L.ecra('menu'); L.falar('Bem-vinda ao teu ateliê! Queres pintar, desenhar ou escrever?');
+  $('#btnVoz').textContent = L.vozLigada ? '\ud83d\udd0a' : '\ud83d\udd07';
+  $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '\ud83d\udd0a' : '\ud83d\udd07'; if (L.vozLigada) L.falar('Voz ligada'); };
+  L.cena('atelie');
+  L.tituloArcoIris(document.querySelector('#menu h1'));
+  L.toqueInicial('O Ateli\u00ea da Laura', L.paleta(), 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
+    L.ecra('menu'); L.falar('Bem-vinda ao teu ateli\u00ea! Queres pintar, desenhar ou escrever?');
   });
 })();
