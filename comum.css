@@ -101,3 +101,5 @@ body[data-ecra=menu] .bandeirinhas{display:block}
 
 /* elogio: balão com estrela */
 .elogio{background:linear-gradient(180deg,#fff,#fff0f7);padding:10px 36px 6px;border-radius:40px;border:5px solid #ffb3d6;box-shadow:0 10px 0 #ff8cc6,0 18px 30px rgba(214,51,122,.3);text-shadow:none;color:#ff3d8f}
+/* elogios de esforço: frases um pouco mais longas */
+.elogio{font-size:max(36px,min(6.6vw,68px))}

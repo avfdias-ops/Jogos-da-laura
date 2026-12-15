@@ -112,7 +112,7 @@
   function verificarCompleto(svg) {
     const rs = [...svg.querySelectorAll('.r')];
     const pintadas = rs.filter(r => r.style.fill && r.style.fill !== 'rgb(255, 255, 255)' && r.style.fill !== '#ffffff').length;
-    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Que obra de arte t\u00e3o bonita!'); }
+    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Pintaste o desenho todo, com tanto cuidado e paci\u00eancia! Escolheste as cores uma a uma.'); }
   }
   $('#pVoltar').onclick = () => { L.som.toque(); guardarPintura(); ir('galeria'); };
   $('#pDesfazer').onclick = () => {
@@ -332,8 +332,8 @@
       const fim = k === seq.length - 1;
       if (modo === 'nome') {
         topo(); $('#palavraTopo').children[k].className = 'feita';
-        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${seq.join('')}! Escreveste ${seq.join('')}! Fant\u00e1stico!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
-        else { L.falar(L.escolher(['Boa!', 'Muito bem!', 'Isso!', 'Linda letra!'])); setTimeout(avancar, 1400); }
+        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${seq.join('')}! Escreveste ${seq.join('')}! Treinaste letra a letra, com muita aten\u00e7\u00e3o. Que esfor\u00e7o!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
+        else { L.falar(L.escolher(['Foste devagarinho pelos pontinhos!', 'Seguiste o caminho com cuidado!', 'Est\u00e1s a treinar a tua m\u00e3o!', 'Esfor\u00e7aste-te nesta letra!'])); setTimeout(avancar, 1400); }
       } else { L.elogiar(() => setTimeout(avancar, 400)); }
     }
   }

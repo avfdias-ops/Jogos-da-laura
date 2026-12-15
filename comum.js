@@ -108,20 +108,47 @@
     anim = pecas.length ? requestAnimationFrame(passo) : (cx.clearRect(0, 0, innerWidth, innerHeight), null);
   }
 
-  /* ---------- Elogios ---------- */
-  const ELOGIOS = ['Muito bem!', 'Boa!', 'Fantástico!', 'Espetacular!', 'Isso mesmo!', 'Que bom!', 'Brilhante!', 'Uau!', 'Excelente!', 'És uma campeã!'];
-  const EMO = ['🌟', '🎉', '💖', '🦄', '🌈', '✨', '🏆', '🥳'];
-  let el;
+  /* ---------- Elogios (mindset de crescimento, Carol Dweck) ----------
+     Elogiamos o esforço, a atenção, a estratégia e a persistência; nunca o talento ("és esperta")
+     nem só o resultado. Um erro é um "ainda não" e uma oportunidade para o cérebro crescer. */
+  const ELOGIOS = [
+    ['Que esforço!', 'Esforçaste-te e conseguiste!'],
+    ['Que atenção!', 'Estiveste com muita atenção!'],
+    ['Pensaste bem!', 'Pensaste com calma e isso ajudou!'],
+    ['Com cuidado!', 'Fizeste isto com muito cuidado!'],
+    ['Bom trabalho!', 'Trabalhaste bem nesta! Estás a treinar o teu cérebro.'],
+    ['Ouviste bem!', 'Ouviste bem e escolheste com cuidado!'],
+    ['A treinar!', 'Cada vez que treinas, aprendes mais!']
+  ];
+  const PERSISTIU = [
+    ['Não desististe!', 'Não desististe e conseguiste!'],
+    ['Tentaste outra vez!', 'Experimentaste outra vez e encontraste!'],
+    ['Os erros ajudaram!', 'Os erros ajudaram-te a aprender. Continuaste a tentar!'],
+    ['Que persistência!', 'Continuaste a tentar até conseguir. Isso é que é esforço!']
+  ];
+  const EMO = ['🌟', '🎉', '💖', '🦄', '🌈', '✨', '💪', '🥳'];
+  let el, errosTarefa = 0;
   L.elogiar = function (depois, falar = true) {
     if (!el) { el = document.createElement('div'); el.className = 'elogio'; document.body.appendChild(el); }
-    const t = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
-    el.textContent = t + ' ' + EMO[Math.floor(Math.random() * EMO.length)];
+    const lista = errosTarefa > 0 ? PERSISTIU : ELOGIOS;
+    errosTarefa = 0;
+    const t = lista[Math.floor(Math.random() * lista.length)];
+    el.textContent = t[0] + ' ' + EMO[Math.floor(Math.random() * EMO.length)];
     el.classList.add('ver'); L.som.certo(); L.confetis(70);
-    if (falar) L.falar(t);
-    setTimeout(() => { el.classList.remove('ver'); if (depois) depois(); }, 1300);
+    // espera que a frase de elogio acabe antes de passar à pergunta seguinte (para não a cortar)
+    let falta = falar ? 2 : 1;
+    const seguir = () => { if (--falta === 0) { el.classList.remove('ver'); if (depois) depois(); } };
+    if (falar) L.falar(t[1], seguir);
+    setTimeout(seguir, 1400);
   };
-  const ANIMO = ['Quase! Tenta outra vez.', 'Ups! Tenta de novo.', 'Não faz mal, experimenta outra.'];
-  L.animar = () => { L.som.errado(); L.falar(ANIMO[Math.floor(Math.random() * ANIMO.length)]); };
+  const ANIMO = ['Ainda não. Tenta outra vez!', 'Ainda não está, mas estás a aprender. Experimenta outra!', 'Os erros ajudam o cérebro a crescer. Tenta de novo!', 'Pensa com calma e tenta outra vez.'];
+  const ESTRATEGIA = ['Experimenta ouvir outra vez a pergunta. Toca no altifalante.', 'Vai devagarinho e olha com atenção para cada uma.', 'Tu consegues aprender isto. Vamos tentar de outra maneira, com calma.'];
+  L.animar = () => {
+    errosTarefa++; L.som.errado();
+    const lista = errosTarefa >= 3 ? ESTRATEGIA : ANIMO;
+    L.falar(lista[Math.floor(Math.random() * lista.length)]);
+  };
+  L.novaTarefa = () => { errosTarefa = 0; };
 
   /* ---------- Memória ---------- */
   L.ler = (k, def) => { try { const v = localStorage.getItem('laura_' + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } };

@@ -131,7 +131,7 @@
     pr.querySelector('.mini').style.left = pc + '%';
   }
   function proxima() {
-    bloqueado = false;
+    bloqueado = false; L.novaTarefa();
     progresso();
     if (ronda >= RONDAS) return terminar();
     palco.innerHTML = '';
@@ -165,15 +165,20 @@
   $('#btnMapa').onclick = () => { L.som.toque(); abrirMapa(); };
 
   function terminar() {
-    const s = erros === 0 ? 3 : erros <= 3 ? 2 : 1;
+    // Estrelas de esforço: cada vez que a Laura completa uma etapa ganha mais uma (até 3).
+    // Premeia o treino e a persistência, não a ausência de erros (mindset de crescimento).
     const antes = estrelas[est.i] || 0;
-    estrelas[est.i] = Math.max(antes, s); L.guardar('aventura_estrelas', estrelas);
+    const s = Math.min(3, antes + 1);
+    estrelas[est.i] = s; L.guardar('aventura_estrelas', estrelas);
     const ultima = est.i === ESTACOES.length - 1 && !antes;
     $('#fimEstrelas').innerHTML = [0, 1, 2].map(k => `<span class="${k < s ? '' : 'vazia'}" style="animation-delay:${.3 + k * .35}s">⭐</span>`).join('');
     $('#fimEmo').innerHTML = ultima ? L.borboleta() : L.lili({ feliz: true });
-    $('#fimTxt').textContent = ultima ? 'A Lili virou borboleta!' : 'Etapa completa!';
+    $('#fimTxt').textContent = ultima ? 'A Lili virou borboleta!' : (s > antes ? 'Mais uma estrela de esforço!' : 'Treinaste outra vez!');
     L.ecra('fim'); L.som.fanfarra(); L.confetis(200);
-    L.falar(ultima ? 'Conseguiste! A Lili transformou-se numa linda borboleta! És uma campeã!' : (s === 3 ? 'Três estrelas! És uma campeã!' : 'Muito bem! Ganhaste ' + s + (s === 1 ? ' estrela!' : ' estrelas!')));
+    const esforco = erros > 0 ? 'Enganaste-te algumas vezes, mas não desististe. Foi assim que aprendeste!' : 'Estiveste com muita atenção do princípio ao fim!';
+    L.falar(ultima ? 'Conseguiste! Com tanto treino e esforço, a Lili transformou-se numa linda borboleta!'
+      : (s > antes ? 'Ganhaste uma estrela de esforço! ' + esforco + (s < 3 ? ' Se treinares esta etapa outra vez, ganhas mais uma estrela.' : '')
+        : 'Treinaste outra vez esta etapa! ' + esforco + ' Cada treino deixa o teu cérebro mais forte.'));
     $('#btnContinuar').onclick = () => { L.som.pop(); abrirMapa(!antes ? est.i + 1 : null); };
   }
 
