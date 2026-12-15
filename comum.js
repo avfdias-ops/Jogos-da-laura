@@ -82,20 +82,26 @@
   L.confetis = function (n = 120) {
     if (!cv) { cv = document.createElement('canvas'); cv.id = 'confetis'; document.body.appendChild(cv); cx = cv.getContext('2d'); }
     cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
-    const cores = ['#ff5fa2', '#ffd23f', '#5ad06a', '#4cc9f0', '#9b5de5', '#ff8c42'];
+    const cores = ['#ff5fa2', '#ffd23f', '#5ad06a', '#4cc9f0', '#9b5de5', '#ff8c42', '#ffb3d9', '#7ee0ff'];
     for (let i = 0; i < n; i++) pecas.push({
       x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
       vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, r: Math.random() * 6 + 5,
-      c: cores[i % cores.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, f: Math.random() < .3
+      c: cores[i % cores.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, f: Math.random() < .3, k: i % 3
     });
     if (!anim) passo();
   };
+  function estrelaC(r) {
+    cx.beginPath();
+    for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * .45 : r, an = k * Math.PI / 5 - Math.PI / 2; cx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+    cx.closePath(); cx.fill();
+  }
   function passo() {
     const d = devicePixelRatio; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
     pecas.forEach(p => {
       p.x += p.vx; p.y += p.vy; p.vy += .45; p.vx *= .99; p.a += p.va;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
-      if (p.f) { cx.font = p.r * 3 + 'px sans-serif'; cx.fillText('⭐', 0, 0); } else cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      if (p.f) { estrelaC(p.r * 1.6); } else if (p.k === 1) { cx.beginPath(); cx.arc(0, 0, p.r * .7, 0, 7); cx.fill(); }
+      else if (p.k === 2) { cx.scale(1, Math.cos(p.a * 2)); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); } else cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
       cx.restore();
     });
     pecas = pecas.filter(p => p.y < innerHeight + 40);
@@ -125,16 +131,24 @@
   L.baralhar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   L.aleat = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   L.escolher = a => a[Math.floor(Math.random() * a.length)];
-  L.ecra = id => { document.querySelectorAll('.ecra').forEach(e => e.classList.toggle('ativo', e.id === id)); };
+  L.ecra = id => {
+    document.body.setAttribute('data-ecra', id);
+    document.querySelectorAll('.ecra').forEach(e => {
+      const era = e.classList.contains('ativo'), fica = e.id === id;
+      e.classList.toggle('ativo', fica);
+      if (fica && !era) { e.classList.remove('entra'); void e.offsetWidth; e.classList.add('entra'); }
+    });
+  };
   L.animarEl = (e, cls) => { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
 
   /* Ecrã "Toca para começar" (o iPad só deixa falar depois de um toque) */
   L.toqueInicial = function (titulo, emoji, cor, depois) {
     const d = document.createElement('div'); d.className = 'inicio-toque';
     d.style.background = cor;
-    d.innerHTML = `<div class="flutua" style="font-size:140px">${emoji}</div>
-      <div style="font-size:max(40px,min(7vw,72px));font-weight:900;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2);text-align:center">${titulo}</div>
-      <button class="btn-grande" style="font-size:44px;padding:18px 48px">▶ Jogar</button>`;
+    const heroi = /^</.test(emoji) ? `<div class="heroi">${emoji}</div>` : `<div class="flutua" style="font-size:140px">${emoji}</div>`;
+    d.innerHTML = (L.raios ? L.raios('#fff') : '') + heroi +
+      `<div class="tit">${titulo}</div>
+      <button class="btn-grande">▶ Jogar</button>`;
     document.body.appendChild(d);
     d.querySelector('button').addEventListener('click', () => { L.desbloquearAudio(); L.som.pop(); d.remove(); depois(); });
   };

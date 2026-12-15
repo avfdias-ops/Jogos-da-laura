@@ -12,6 +12,8 @@
 <link rel="icon" type="image/png" href="../icone-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <title>A Aventura da Lili</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="../comum.css">
 <style>
 body{background:linear-gradient(180deg,#8fd3ff 0%,#c9f0ff 40%,#b8f0a0 60%,#7fd66b 100%)}
@@ -92,6 +94,86 @@ body{background:linear-gradient(180deg,#8fd3ff 0%,#c9f0ff 40%,#b8f0a0 60%,#7fd66
 #fimEstrelas{font-size:max(70px,min(13vw,120px));letter-spacing:10px}
 #fimTxt{font-size:max(36px,min(6vw,60px));font-weight:900;text-align:center}
 #fimEmo{font-size:max(110px,min(20vw,190px))}
+
+/* ================= Visual 2.0 ================= */
+body{background:#9dd8ff}
+.cena-jogo{display:none}
+body[data-ecra=jogo] .cena-jogo,body[data-ecra=fim] .cena-jogo{display:block}
+body[data-ecra=jogo] .cena-prado,body[data-ecra=fim] .cena-prado{display:none}
+#mapa h1{font-weight:800;padding:2px 28px 0;border-radius:22px;background:linear-gradient(180deg,#e2a868,#c98a4b);border:4px solid #f5d29b;box-shadow:0 6px 0 #8a5a2b,0 10px 16px rgba(0,0,0,.2);text-shadow:0 3px 0 #8a5a2b}
+.deco{-webkit-animation:balanca 3.5s ease-in-out infinite;animation:balanca 3.5s ease-in-out infinite}
+@-webkit-keyframes balanca{0%,100%{-webkit-transform:translate(-50%,-50%) rotate(-5deg)}50%{-webkit-transform:translate(-50%,-50%) rotate(5deg)}}
+@keyframes balanca{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-50%,-50%) rotate(5deg)}}
+.estacao{border:6px solid #fff;box-shadow:0 7px 0 rgba(0,0,0,.18),0 12px 18px rgba(0,0,0,.18);overflow:visible}
+.estacao:before{content:"";position:absolute;left:14%;top:8%;width:46%;height:28%;border-radius:50%;background:rgba(255,255,255,.55);-webkit-transform:rotate(-20deg);transform:rotate(-20deg)}
+.estacao.letras{background:radial-gradient(circle at 35% 30%,#ffe3f1,#ff8fc4 60%,#f0609f)}
+.estacao.numeros{background:radial-gradient(circle at 35% 30%,#e3f6ff,#5ab8f0 60%,#2f8fd6)}
+.estacao.fechada{filter:none;opacity:1;background:radial-gradient(circle at 35% 30%,#f4f4f8,#c9c6d6 70%,#a9a5ba)}
+.estacao.fechada .ic{opacity:.8}
+.estacao .num{position:absolute;left:-8px;top:-8px;width:34px;height:34px;border-radius:50%;background:#ffd23f;border:3px solid #fff;color:#7a4b00;font-size:18px;font-weight:800;line-height:30px;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.estacao.fechada .num{background:#dcd9e6;color:#8a86a0}
+.estacao .st{position:absolute;bottom:-20px;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#fff;border-radius:14px;padding:0 6px;letter-spacing:-3px;height:auto;line-height:1.3;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.estacao .st:empty{display:none}
+.estacao.atual:after{content:"";position:absolute;top:-14px;left:-14px;right:-14px;bottom:-14px;border-radius:50%;border:5px solid #fff;-webkit-animation:onda 1.4s ease-out infinite;animation:onda 1.4s ease-out infinite}
+@-webkit-keyframes onda{from{opacity:.9;-webkit-transform:scale(.8)}to{opacity:0;-webkit-transform:scale(1.35)}}
+@keyframes onda{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.35)}}
+#lili{font-size:0;width:max(96px,min(13vw,140px));height:max(62px,min(8.5vw,91px));transform:translate(-50%,-112%);filter:none}
+#lili.vira .lili-svg{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+#lili.borb{height:max(90px,min(12vw,130px))}
+/* jogo */
+#jogo{background:none}
+#palco{min-height:0}
+.medir,.medir *{-webkit-animation:none !important;animation:none !important}
+#progresso{letter-spacing:0;width:max(260px,min(44vw,440px))}
+.pista{position:relative;height:30px;border-radius:20px;background:#fff;border:4px solid #fff;box-shadow:0 4px 0 rgba(120,80,160,.25),inset 0 3px 6px rgba(0,0,0,.08);margin:22px 30px 0 10px}
+.pista .enchido{position:absolute;left:0;top:0;bottom:0;border-radius:16px;background:linear-gradient(180deg,#a8f08a,#5cc153);-webkit-transition:width .6s ease;transition:width .6s ease;min-width:22px}
+.pista .marca{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;font-size:20px;line-height:26px;text-align:center}
+.pista .mini{position:absolute;top:-34px;width:66px;height:43px;margin-left:-40px;-webkit-transition:left .6s ease;transition:left .6s ease}
+#pergunta{background:#fff;border-radius:30px;padding:2px 30px 0;box-shadow:0 6px 0 #e6cdf0,0 10px 16px rgba(120,60,160,.12);border:4px solid #fff;color:#5a2d82}
+#pergunta:empty{visibility:hidden}
+.op{border:5px solid #fff;background:linear-gradient(180deg,#fff 0%,#fff 60%,#f6eefc 100%);box-shadow:0 9px 0 #d8b9e6,0 14px 18px rgba(120,60,160,.15);color:#5a2d82}
+.opcoes .op:nth-child(3n+1){color:#f0479a;box-shadow:0 9px 0 #ffb3d6,0 14px 18px rgba(214,51,122,.15)}
+.opcoes .op:nth-child(3n+2){color:#2f8fd6;box-shadow:0 9px 0 #a8dcff,0 14px 18px rgba(47,143,214,.15)}
+.opcoes .op:nth-child(3n){color:#e08a00;box-shadow:0 9px 0 #ffd98a,0 14px 18px rgba(224,138,0,.15)}
+.op.certa{background:linear-gradient(180deg,#e8ffe0,#b8f0a8);box-shadow:0 9px 0 #5cc153 !important;color:#2f8a3a !important;-webkit-animation:pop .45s ease;animation:pop .45s ease}
+.cartao{border:6px solid #fff;background:linear-gradient(180deg,#fffdf6,#fff);box-shadow:0 10px 0 #f1d6e7,0 18px 24px rgba(160,60,120,.15);position:relative}
+.cartao:before{content:"";position:absolute;left:50%;top:-14px;width:90px;height:24px;margin-left:-45px;background:rgba(255,214,102,.75);border-radius:4px;-webkit-transform:rotate(-3deg);transform:rotate(-3deg)}
+.cartao .emo{filter:drop-shadow(0 8px 6px rgba(0,0,0,.15))}
+/* bolhas de sabão */
+.bolha{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0,rgba(255,255,255,.4) 14%,var(--c) 48%,var(--c) 78%,rgba(0,0,0,.18) 100%);border:4px solid rgba(255,255,255,.75);box-shadow:0 10px 20px rgba(0,0,0,.15),inset 0 -8px 14px rgba(0,0,0,.12)}
+.bolha:after{content:"";position:absolute;right:16%;bottom:14%;width:12%;height:12%;border-radius:50%;background:rgba(255,255,255,.7)}
+.gota{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;border:2px solid rgba(255,255,255,.8);-webkit-transition:-webkit-transform .6s ease-out,opacity .6s ease-out;transition:transform .6s ease-out,opacity .6s ease-out;z-index:4}
+.casa{background:rgba(255,255,255,.75);border-color:#e0b3d4}
+.casa.cheia{background:linear-gradient(180deg,#fff,#effff0);box-shadow:0 5px 0 #5cc153}
+.peca{border:4px solid #fff6c9;background:linear-gradient(180deg,#fff08a 0%,#ffd23f 55%,#ffbf1a 100%);box-shadow:0 7px 0 #d89b00,0 12px 14px rgba(160,100,0,.25);position:relative}
+.peca:before{content:"";position:absolute;left:12%;right:12%;top:6%;height:30%;border-radius:12px;background:rgba(255,255,255,.5)}
+.prateleira,.grupo{border:5px solid #fff;background:linear-gradient(180deg,#fffaf0,#ffefd2);box-shadow:0 10px 0 #e3b977,0 16px 20px rgba(160,100,40,.18)}
+.obj{filter:drop-shadow(0 5px 3px rgba(0,0,0,.15))}
+.obj .n{border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.sinal{text-shadow:0 4px 0 #fff,0 7px 0 rgba(214,51,122,.25)}
+.balao{border:4px solid #fff;box-shadow:0 7px 0 #e2c8e8,0 12px 16px rgba(120,60,160,.12);color:#5a2d82}
+#banca .obj,.cesto .obj{font-size:max(42px,min(6.2vw,62px))}
+.cesto{position:relative;border-radius:0 0 90px 90px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 3px,transparent 3px 26px),repeating-linear-gradient(0deg,#e0a35a 0 12px,#c9853e 12px 24px);border-top:14px solid #a8672a;box-shadow:inset 0 -12px 0 rgba(0,0,0,.12),0 10px 0 rgba(0,0,0,.12)}
+.contador{border:4px solid #fff;box-shadow:0 6px 0 #e2c8e8,0 10px 14px rgba(120,60,160,.12);color:#5a2d82}
+/* loja */
+.toldo{width:min(640px,94vw);height:42px;flex:none;border-radius:14px 14px 22px 22px;background:repeating-linear-gradient(90deg,#ff6fb5 0 46px,#fff3c4 46px 92px);position:relative;border-bottom:6px solid #e0408a;box-shadow:0 8px 10px rgba(0,0,0,.12)}
+.etiqueta{border:4px solid #ff4f9a;box-shadow:0 5px 0 rgba(214,51,122,.3)}
+.produto{filter:drop-shadow(0 10px 6px rgba(0,0,0,.18))}
+.mesa{border:6px solid #d9a46a;background:repeating-linear-gradient(0deg,#b98552 0 18px,#a8743f 18px 20px);box-shadow:0 10px 0 #5d3b1f,0 16px 20px rgba(0,0,0,.2)}
+.carteira{border:5px solid #fff;background:linear-gradient(180deg,#ffe9f4,#ffcfe4);box-shadow:0 8px 0 #f0a7c9}
+.moeda{width:max(64px,min(8.4vw,86px));height:max(64px,min(8.4vw,86px));position:relative;text-shadow:0 1px 0 rgba(255,255,255,.6);font-size:max(22px,min(3vw,30px));box-shadow:0 5px 0 rgba(0,0,0,.28),0 8px 10px rgba(0,0,0,.2)}
+.moeda.m1{background:radial-gradient(circle,#ffe680 0,#f5c518 40%,#d9a400 53%,#8d8d8d 55%,#f4f4f4 64%,#d0d0d0 80%,#9a9a9a 100%)}
+.moeda.m2{width:max(72px,min(9.6vw,98px));height:max(72px,min(9.6vw,98px));background:radial-gradient(circle,#ffffff 0,#e3e3e3 40%,#b0b0b0 53%,#9a7a10 55%,#ffe27a 64%,#f2bd1d 80%,#c49000 100%)}
+.moeda:after{content:"";position:absolute;left:14%;top:10%;width:40%;height:24%;border-radius:50%;background:rgba(255,255,255,.55);-webkit-transform:rotate(-25deg);transform:rotate(-25deg)}
+.moeda:before{content:"";position:absolute;top:7%;left:7%;right:7%;bottom:7%;border-radius:50%;border:2px dotted rgba(90,60,0,.35)}
+/* fim */
+#fim{background:radial-gradient(circle,rgba(255,246,201,.95),rgba(255,194,224,.92));overflow:hidden}
+#fimEmo{width:max(220px,min(34vw,320px));height:max(150px,min(22vw,210px));font-size:max(110px,min(20vw,190px));line-height:1;text-align:center}
+#fimEstrelas span{display:inline-block;-webkit-animation:estrelaEntra .6s cubic-bezier(.2,1.6,.4,1) both;animation:estrelaEntra .6s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+#fimEstrelas span.vazia{opacity:.35;filter:grayscale(1)}
+@-webkit-keyframes estrelaEntra{from{-webkit-transform:scale(0) rotate(-180deg)}to{-webkit-transform:scale(1) rotate(0)}}
+@keyframes estrelaEntra{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+#fimTxt{color:#c42a6d;text-shadow:0 4px 0 #fff}
 </style>
 </head>
 <body>
@@ -122,6 +204,7 @@ body{background:linear-gradient(180deg,#8fd3ff 0%,#c9f0ff 40%,#b8f0a0 60%,#7fd66
 </section>
 
 <script src="../comum.js"></script>
+<script src="../arte.js"></script>
 <script src="aventura.js"></script>
 </body>
 </html>
