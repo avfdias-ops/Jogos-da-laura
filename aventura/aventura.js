@@ -320,7 +320,7 @@
       if (bloqueado) return;
       const k = atualiza();
       if (k === n) { L.falar('Obrigado!'); acertou(); }
-      else { errou($('#cesto')); setTimeout(() => L.falar(k < n ? 'Faltam ' + c[1] + '. Põe mais!' : 'São demasiadas! Tira algumas.'), 900); }
+      else { errou($('#cesto')); setTimeout(() => L.falar(k < n ? 'Ainda não. Faltam ' + c[1] + '. Põe mais!' : 'Ainda não. São demasiadas, tira algumas.'), 900); }
     };
   }
   function rSomar() {
@@ -356,7 +356,7 @@
       const s = soma();
       if (s === preco) { $('#lojista').textContent = 'Obrigado! 😊'; L.som.moeda(); acertou(); }
       else if (s < preco) { errou(mesa); setTimeout(() => L.falar('Ainda falta dinheiro. Põe mais moedas.'), 900); }
-      else { errou(mesa); setTimeout(() => L.falar('É dinheiro a mais! Tira uma moeda.'), 900); }
+      else { errou(mesa); setTimeout(() => L.falar('Ainda não. É dinheiro a mais, tira uma moeda.'), 900); }
     };
   }
 
