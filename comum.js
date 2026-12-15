@@ -128,6 +128,7 @@
   ];
   const EMO = ['🌟', '🎉', '💖', '🦄', '🌈', '✨', '💪', '🥳'];
   let el, errosTarefa = 0;
+  (function () { const st = document.createElement('style'); st.textContent = '.elogio{font-size:max(36px,min(6.6vw,68px))}'; document.head.appendChild(st); })();
   L.elogiar = function (depois, falar = true) {
     if (!el) { el = document.createElement('div'); el.className = 'elogio'; document.body.appendChild(el); }
     const lista = errosTarefa > 0 ? PERSISTIU : ELOGIOS;
