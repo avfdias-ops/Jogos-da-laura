@@ -82,40 +82,74 @@
   L.confetis = function (n = 120) {
     if (!cv) { cv = document.createElement('canvas'); cv.id = 'confetis'; document.body.appendChild(cv); cx = cv.getContext('2d'); }
     cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
-    const cores = ['#ff5fa2', '#ffd23f', '#5ad06a', '#4cc9f0', '#9b5de5', '#ff8c42'];
+    const cores = ['#ff5fa2', '#ffd23f', '#5ad06a', '#4cc9f0', '#9b5de5', '#ff8c42', '#ffb3d9', '#7ee0ff'];
     for (let i = 0; i < n; i++) pecas.push({
       x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
       vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, r: Math.random() * 6 + 5,
-      c: cores[i % cores.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, f: Math.random() < .3
+      c: cores[i % cores.length], a: Math.random() * 6, va: (Math.random() - .5) * .4, f: Math.random() < .3, k: i % 3
     });
     if (!anim) passo();
   };
+  function estrelaC(r) {
+    cx.beginPath();
+    for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * .45 : r, an = k * Math.PI / 5 - Math.PI / 2; cx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); }
+    cx.closePath(); cx.fill();
+  }
   function passo() {
     const d = devicePixelRatio; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, innerWidth, innerHeight);
     pecas.forEach(p => {
       p.x += p.vx; p.y += p.vy; p.vy += .45; p.vx *= .99; p.a += p.va;
       cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c;
-      if (p.f) { cx.font = p.r * 3 + 'px sans-serif'; cx.fillText('⭐', 0, 0); } else cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      if (p.f) { estrelaC(p.r * 1.6); } else if (p.k === 1) { cx.beginPath(); cx.arc(0, 0, p.r * .7, 0, 7); cx.fill(); }
+      else if (p.k === 2) { cx.scale(1, Math.cos(p.a * 2)); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); } else cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
       cx.restore();
     });
     pecas = pecas.filter(p => p.y < innerHeight + 40);
     anim = pecas.length ? requestAnimationFrame(passo) : (cx.clearRect(0, 0, innerWidth, innerHeight), null);
   }
 
-  /* ---------- Elogios ---------- */
-  const ELOGIOS = ['Muito bem!', 'Boa!', 'Fantástico!', 'Espetacular!', 'Isso mesmo!', 'Que bom!', 'Brilhante!', 'Uau!', 'Excelente!', 'És uma campeã!'];
-  const EMO = ['🌟', '🎉', '💖', '🦄', '🌈', '✨', '🏆', '🥳'];
-  let el;
+  /* ---------- Elogios (mindset de crescimento, Carol Dweck) ----------
+     Elogiamos o esforço, a atenção, a estratégia e a persistência; nunca o talento ("és esperta")
+     nem só o resultado. Um erro é um "ainda não" e uma oportunidade para o cérebro crescer. */
+  const ELOGIOS = [
+    ['Que esforço!', 'Esforçaste-te e conseguiste!'],
+    ['Que atenção!', 'Estiveste com muita atenção!'],
+    ['Pensaste bem!', 'Pensaste com calma e isso ajudou!'],
+    ['Com cuidado!', 'Fizeste isto com muito cuidado!'],
+    ['Bom trabalho!', 'Trabalhaste bem nesta! Estás a treinar o teu cérebro.'],
+    ['Ouviste bem!', 'Ouviste bem e escolheste com cuidado!'],
+    ['A treinar!', 'Cada vez que treinas, aprendes mais!']
+  ];
+  const PERSISTIU = [
+    ['Não desististe!', 'Não desististe e conseguiste!'],
+    ['Tentaste outra vez!', 'Experimentaste outra vez e encontraste!'],
+    ['Os erros ajudaram!', 'Os erros ajudaram-te a aprender. Continuaste a tentar!'],
+    ['Que persistência!', 'Continuaste a tentar até conseguir. Isso é que é esforço!']
+  ];
+  const EMO = ['🌟', '🎉', '💖', '🦄', '🌈', '✨', '💪', '🥳'];
+  let el, errosTarefa = 0;
+  (function () { const st = document.createElement('style'); st.textContent = '.elogio{font-size:max(36px,min(6.6vw,68px))}'; document.head.appendChild(st); })();
   L.elogiar = function (depois, falar = true) {
     if (!el) { el = document.createElement('div'); el.className = 'elogio'; document.body.appendChild(el); }
-    const t = ELOGIOS[Math.floor(Math.random() * ELOGIOS.length)];
-    el.textContent = t + ' ' + EMO[Math.floor(Math.random() * EMO.length)];
+    const lista = errosTarefa > 0 ? PERSISTIU : ELOGIOS;
+    errosTarefa = 0;
+    const t = lista[Math.floor(Math.random() * lista.length)];
+    el.textContent = t[0] + ' ' + EMO[Math.floor(Math.random() * EMO.length)];
     el.classList.add('ver'); L.som.certo(); L.confetis(70);
-    if (falar) L.falar(t);
-    setTimeout(() => { el.classList.remove('ver'); if (depois) depois(); }, 1300);
+    // espera que a frase de elogio acabe antes de passar à pergunta seguinte (para não a cortar)
+    let falta = falar ? 2 : 1;
+    const seguir = () => { if (--falta === 0) { el.classList.remove('ver'); if (depois) depois(); } };
+    if (falar) L.falar(t[1], seguir);
+    setTimeout(seguir, 1400);
   };
-  const ANIMO = ['Quase! Tenta outra vez.', 'Ups! Tenta de novo.', 'Não faz mal, experimenta outra.'];
-  L.animar = () => { L.som.errado(); L.falar(ANIMO[Math.floor(Math.random() * ANIMO.length)]); };
+  const ANIMO = ['Ainda não. Tenta outra vez!', 'Ainda não está, mas estás a aprender. Experimenta outra!', 'Os erros ajudam o cérebro a crescer. Tenta de novo!', 'Pensa com calma e tenta outra vez.'];
+  const ESTRATEGIA = ['Experimenta ouvir outra vez a pergunta. Toca no altifalante.', 'Vai devagarinho e olha com atenção para cada uma.', 'Tu consegues aprender isto. Vamos tentar de outra maneira, com calma.'];
+  L.animar = () => {
+    errosTarefa++; L.som.errado();
+    const lista = errosTarefa >= 3 ? ESTRATEGIA : ANIMO;
+    L.falar(lista[Math.floor(Math.random() * lista.length)]);
+  };
+  L.novaTarefa = () => { errosTarefa = 0; };
 
   /* ---------- Memória ---------- */
   L.ler = (k, def) => { try { const v = localStorage.getItem('laura_' + k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } };
@@ -125,17 +159,53 @@
   L.baralhar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   L.aleat = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   L.escolher = a => a[Math.floor(Math.random() * a.length)];
-  L.ecra = id => { document.querySelectorAll('.ecra').forEach(e => e.classList.toggle('ativo', e.id === id)); };
+  L.ecra = id => {
+    document.body.setAttribute('data-ecra', id);
+    document.querySelectorAll('.ecra').forEach(e => {
+      const era = e.classList.contains('ativo'), fica = e.id === id;
+      e.classList.toggle('ativo', fica);
+      if (fica && !era) { e.classList.remove('entra'); void e.offsetWidth; e.classList.add('entra'); }
+    });
+    L.ajustarRolar();
+  };
+  /* Se o conteúdo de um ecrã não cabe (ecrã pequeno, telemóvel), esse ecrã passa a deslizar com o dedo */
+  let rolarT = null;
+  function medirRolar() {
+    document.querySelectorAll('.ecra.ativo, .inicio-toque').forEach(e => {
+      const tinha = e.classList.contains('rola');
+      let cima = Infinity, baixo = -Infinity;
+      Array.prototype.forEach.call(e.children, c => {
+        const st = getComputedStyle(c);
+        if (st.position === 'fixed' || st.position === 'absolute' || st.display === 'none') return;
+        if (!c.offsetHeight) return; // medidas sem animações/transformações, para não oscilar
+        cima = Math.min(cima, c.offsetTop - (parseFloat(st.marginTop) || 0));
+        baixo = Math.max(baixo, c.offsetTop + c.offsetHeight + (parseFloat(st.marginBottom) || 0));
+      });
+      if (cima === Infinity) return;
+      const pad = parseFloat(getComputedStyle(e).paddingTop) + parseFloat(getComputedStyle(e).paddingBottom);
+      const precisa = baixo - cima + pad > e.clientHeight + 2;
+      if (precisa && !tinha) { e.classList.add('rola'); e.scrollTop = 0; }
+      else if (!precisa && tinha) e.classList.remove('rola');
+    });
+  }
+  L.ajustarRolar = () => { clearTimeout(rolarT); medirRolar(); rolarT = setTimeout(medirRolar, 350); };
+  window.addEventListener('resize', L.ajustarRolar);
+  window.addEventListener('orientationchange', () => setTimeout(L.ajustarRolar, 300));
+  window.addEventListener('load', L.ajustarRolar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(L.ajustarRolar);
+  document.addEventListener('DOMContentLoaded', L.ajustarRolar);
+  setInterval(medirRolar, 2000); // o conteúdo de um ecrã pode mudar (ronda nova, outra categoria)
   L.animarEl = (e, cls) => { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); };
 
   /* Ecrã "Toca para começar" (o iPad só deixa falar depois de um toque) */
   L.toqueInicial = function (titulo, emoji, cor, depois) {
     const d = document.createElement('div'); d.className = 'inicio-toque';
     d.style.background = cor;
-    d.innerHTML = `<div class="flutua" style="font-size:140px">${emoji}</div>
-      <div style="font-size:max(40px,min(7vw,72px));font-weight:900;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.2);text-align:center">${titulo}</div>
-      <button class="btn-grande" style="font-size:44px;padding:18px 48px">▶ Jogar</button>`;
-    document.body.appendChild(d);
+    const heroi = /^</.test(emoji) ? `<div class="heroi">${emoji}</div>` : `<div class="flutua" style="font-size:140px">${emoji}</div>`;
+    d.innerHTML = (L.raios ? L.raios('#fff') : '') + heroi +
+      `<div class="tit">${titulo}</div>
+      <button class="btn-grande">▶ Jogar</button>`;
+    document.body.appendChild(d); L.ajustarRolar();
     d.querySelector('button').addEventListener('click', () => { L.desbloquearAudio(); L.som.pop(); d.remove(); depois(); });
   };
 
@@ -165,7 +235,12 @@
   }
   // 3) não deixar a página escorregar nem fazer zoom com os dedos (exceto listas que deslizam)
   document.addEventListener('touchmove', function (e) {
-    if (!(e.target.closest && e.target.closest('.galeria'))) e.preventDefault();
+    const t = e.target.closest ? e.target : null;
+    if (!t) return e.preventDefault();
+    if (t.closest('.galeria, .painel-jog')) return;
+    // ecrãs que não cabem deixam deslizar, menos em cima das folhas de pintar/escrever
+    if (t.closest('.ecra.rola, .inicio-toque.rola') && !t.closest('#tela, #quadro, #folha, .sem-rolar')) return;
+    e.preventDefault();
   }, { passive: false });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
 
