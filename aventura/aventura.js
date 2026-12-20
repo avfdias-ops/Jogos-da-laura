@@ -116,10 +116,10 @@
   let est = null, ronda = 0, erros = 0, repetir = () => {}, bloqueado = false;
 
   /* ---------- 2 jogadores à vez (ex.: a Laura e a prima) ---------- */
-  const OUTROS = ['Prima', 'Primo', 'Amiga', 'Amigo', 'Mana', 'Mano', 'Mãe', 'Pai', 'Avó', 'Avô'];
-  let jog = L.ler('aventura_jogadores', { dois: false, outro: 'Prima' });
+  const OUTROS = ['Mariana', 'Prima', 'Primo', 'Amiga', 'Amigo', 'Mana', 'Mano', 'Mãe', 'Pai', 'Avó', 'Avô'];
+  let jog = L.ler('aventura_jogadores', { dois: false, outro: 'Mariana' });
   const nomeLaura = () => { const n = String(L.ler('nome', 'LAURA') || 'LAURA').toLowerCase(); return n.charAt(0).toUpperCase() + n.slice(1); };
-  const nomes = () => [nomeLaura(), jog.outro || 'Amiga'];
+  const nomes = () => [nomeLaura(), jog.outro || 'Mariana'];
   function mostrarJogadores() {
     document.body.classList.toggle('dois', !!jog.dois);
     $('#btnJogadores').textContent = jog.dois ? '👤👤 2' : '👤';
@@ -127,7 +127,7 @@
   function painelJogadores() {
     L.som.toque();
     const p = document.createElement('div'); p.className = 'painel-jog';
-    let dois = !!jog.dois, outro = jog.outro || 'Prima';
+    let dois = !!jog.dois, outro = jog.outro || 'Mariana';
     const desenhar = () => {
       const lista = OUTROS.indexOf(outro) < 0 ? OUTROS.concat([outro]) : OUTROS;
       p.innerHTML = `<div class="cartao"><h2>Quem vai jogar?</h2>

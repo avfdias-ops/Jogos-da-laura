@@ -226,7 +226,23 @@
     for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(len * i / n); pts.push({ x: q.x, y: q.y, ok: false }); }
     p.remove(); return pts;
   }
-  const nomeGuardado = () => (L.ler('nome', 'LAURA') || 'LAURA');
+  // nome a treinar no ecrã Escrever (guardado à parte: 'nome' continua a ser o da Laura na Aventura)
+  const nomeGuardado = () => (L.ler('nome_tracar', null) || L.ler('nome', 'LAURA') || 'LAURA');
+  const limparNome = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ]/g, '').replace(/ +/g, ' ').trim().slice(0, 14);
+  // nomes da família, prontos a escolher (pedido do pai)
+  const FAMILIA = ['Laura', 'Simão', 'Sandra', 'Alceu', 'Mariana', 'Tia Rita', 'Vó Laura'];
+  function mostrarNomes() {
+    const caixa = $('#nomesFam'); if (!caixa) return;
+    caixa.style.display = modo === 'nome' ? '' : 'none';
+    if (modo !== 'nome') return;
+    const atual = nomeGuardado(), extra = L.ler('nomes_extra', []);
+    const lista = FAMILIA.concat(extra.filter(n => !FAMILIA.some(f => limparNome(f) === limparNome(n))));
+    caixa.innerHTML = lista.map(n => `<button class="nomeFam${limparNome(n) === atual ? ' sel' : ''}" data-n="${n}">${n}</button>`).join('');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.nomeFam'); if (!b) return;
+    L.som.pop(); L.guardar('nome_tracar', limparNome(b.dataset.n)); escolherModo('nome');
+  });
   function sequencia() {
     if (modo === 'nome') return nomeGuardado().split('').filter(c => TRACOS[c]);
     if (modo === 'letras') return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -240,8 +256,12 @@
       lapis.onclick = () => {
         const n = prompt('Que nome ou palavra queres treinar? (s\u00f3 letras)', nomeGuardado());
         if (n == null) return;
-        const limpo = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
-        if (limpo) { L.guardar('nome', limpo); escolherModo('nome'); }
+        const limpo = limparNome(n);
+        if (limpo) {
+          const extra = L.ler('nomes_extra', []), bonito = n.trim().slice(0, 14);
+          if (!FAMILIA.concat(extra).some(f => limparNome(f) === limpo)) { extra.push(bonito); L.guardar('nomes_extra', extra.slice(-6)); }
+          L.guardar('nome_tracar', limpo); escolherModo('nome');
+        }
       };
       $('#tPaleta').appendChild(lapis);
     }
@@ -251,18 +271,19 @@
   function escolherModo(m, calado) {
     modo = m; seq = sequencia(); k = 0;
     document.querySelectorAll('.modo').forEach(b => b.classList.toggle('sel', b.dataset.m === m));
+    mostrarNomes();
     carregar(!calado || true);
   }
   function topo() {
     const t = $('#palavraTopo');
-    if (modo === 'nome') t.innerHTML = seq.map((c, i) => `<span class="${i < k ? 'feita' : i === k ? 'atual' : ''}">${c}</span>`).join('');
+    if (modo === 'nome') { let i = 0; t.innerHTML = nomeGuardado().split('').map(c => { if (!TRACOS[c]) return '<span class="esp"></span>'; const j = i++; return `<span data-i="${j}" class="${j < k ? 'feita' : j === k ? 'atual' : ''}">${c}</span>`; }).join(''); }
     else t.innerHTML = `<span class="atual">${seq[k]}</span>`;
   }
   function falarLetra() {
     const c = seq[k];
     if (/\d/.test(c)) L.falar('O n\u00famero ' + c + '. Segue os pontinhos com o dedo.');
-    else if (modo === 'nome' && k === 0) L.falar(`Vamos escrever ${seq.join('')}! Primeiro, a letra ${NOME_L[c]}.`);
-    else L.falar(`A letra ${NOME_L[c]}, de ${modo === 'nome' ? seq.join('').toLowerCase() : EXEMPLO[c]}.`);
+    else if (modo === 'nome' && k === 0) L.falar(`Vamos escrever ${nomeGuardado().toLowerCase()}! Primeiro, a letra ${NOME_L[c]}.`);
+    else L.falar(`A letra ${NOME_L[c]}, de ${modo === 'nome' ? nomeGuardado().toLowerCase() : EXEMPLO[c]}.`);
   }
   function carregar(falar) {
     feito = false; tinta = [];
@@ -331,8 +352,8 @@
       feito = true; desenharQuadro(); L.som.certo(); L.confetis(80);
       const fim = k === seq.length - 1;
       if (modo === 'nome') {
-        topo(); $('#palavraTopo').children[k].className = 'feita';
-        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${seq.join('')}! Escreveste ${seq.join('')}! Treinaste letra a letra, com muita aten\u00e7\u00e3o. Que esfor\u00e7o!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
+        topo(); $('#palavraTopo').querySelector('[data-i="' + k + '"]').className = 'feita';
+        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${nomeGuardado().toLowerCase()}! Escreveste ${nomeGuardado().toLowerCase()}! Treinaste letra a letra, com muita aten\u00e7\u00e3o. Que esfor\u00e7o!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
         else { L.falar(L.escolher(['Foste devagarinho pelos pontinhos!', 'Seguiste o caminho com cuidado!', 'Est\u00e1s a treinar a tua m\u00e3o!', 'Esfor\u00e7aste-te nesta letra!'])); setTimeout(avancar, 1400); }
       } else { L.elogiar(() => setTimeout(avancar, 400)); }
     }

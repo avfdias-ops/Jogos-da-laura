@@ -101,6 +101,10 @@ h1{font-weight:800;color:#e0408a;text-shadow:0 3px 0 #fff,0 6px 0 rgba(224,64,13
 #palavraTopo span{display:inline-block}
 #palavraTopo span.atual{text-decoration:none;-webkit-animation:salta 1.4s ease-in-out infinite;animation:salta 1.4s ease-in-out infinite;border-bottom:6px solid #ff4f9a;line-height:1}
 #palavraTopo span.feita{color:#2fbf71}
+#nomesFam{display:flex;flex-wrap:wrap;justify-content:center;max-width:980px;margin:2px 0 0}
+.nomeFam{margin:3px 4px;font-size:max(17px,min(2.3vw,22px));font-weight:800;padding:4px 14px 1px;border-radius:18px;background:#fff;color:#7a3d8c;box-shadow:0 4px 0 #f0c3dc;border:3px solid #fff}
+.nomeFam.sel{background:#ff4f9a;color:#fff;border-color:#ffd1e8;box-shadow:0 4px 0 #c42a6d}
+#palavraTopo span.esp{width:.5em}
 </style>
 </head>
 <body>
@@ -153,6 +157,7 @@ h1{font-weight:800;color:#e0408a;text-shadow:0 3px 0 #fff,0 6px 0 rgba(224,64,13
     </div>
     <button class="btn-redondo" id="tOuvir">🔊</button>
   </div>
+  <div id="nomesFam"></div>
   <div id="palavraTopo"></div>
   <div class="area">
     <canvas id="quadro"></canvas>
