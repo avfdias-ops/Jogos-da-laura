@@ -105,6 +105,23 @@ h1{font-weight:800;color:#e0408a;text-shadow:0 3px 0 #fff,0 6px 0 rgba(224,64,13
 .nomeFam{margin:3px 4px;font-size:max(17px,min(2.3vw,22px));font-weight:800;padding:4px 14px 1px;border-radius:18px;background:#fff;color:#7a3d8c;box-shadow:0 4px 0 #f0c3dc;border:3px solid #fff}
 .nomeFam.sel{background:#ff4f9a;color:#fff;border-color:#ffd1e8;box-shadow:0 4px 0 #c42a6d}
 #palavraTopo span.esp{width:.5em}
+.nomeFam.mais{background:linear-gradient(180deg,#fff6c9,#ffe066);color:#7a4b00;box-shadow:0 4px 0 #d8a400}
+.nomeFam.outro{background:#eef7ff;box-shadow:0 4px 0 #b9dcf2;color:#2f5f8a}
+.nomeFam.pal{font-size:max(22px,min(3vw,28px));padding:2px 8px 0;line-height:1.3}
+#nomesFam .quebra{flex-basis:100%;height:0}
+#nomesFam.rolaX{position:relative;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;max-width:96vw;padding:0 6px 4px}
+#nomesFam.rolaX .nomeFam{flex-shrink:0}
+#palavraTopo .emoP{font-size:1.15em;margin-right:.35em;vertical-align:-.08em;-webkit-animation:flutua 3s ease-in-out infinite;animation:flutua 3s ease-in-out infinite}
+#palavraTopo span[data-i]{-webkit-transition:-webkit-transform .25s,color .25s;transition:transform .25s,color .25s}
+#palavraTopo span.feita{-webkit-transform:translateY(-4px) rotate(-4deg);transform:translateY(-4px) rotate(-4deg)}
+#medalha{position:fixed;top:0;left:0;right:0;bottom:0;z-index:120;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s}
+#medalha.ver{opacity:1}
+#medalha .raiosM{position:absolute;width:560px;height:560px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,102,.55) 0 10deg,rgba(255,255,255,0) 10deg 20deg);-webkit-animation:gira 12s linear infinite;animation:gira 12s linear infinite}
+#medalha .disco{position:relative;min-width:300px;padding:26px 40px 20px;border-radius:44px;text-align:center;background:radial-gradient(circle at 35% 25%,#fffbe6,#ffe27a 60%,#f5b700);border:8px solid #fff;box-shadow:0 12px 0 #c98a00,0 24px 40px rgba(150,90,0,.35);-webkit-transform:scale(.3) rotate(-12deg);transform:scale(.3) rotate(-12deg);-webkit-transition:-webkit-transform .5s cubic-bezier(.2,1.6,.4,1);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#medalha.ver .disco{-webkit-transform:scale(1) rotate(0);transform:scale(1) rotate(0)}
+#medalha .emoM{font-size:84px;line-height:1.1}
+#medalha .txtM{font-size:max(40px,min(6vw,60px));font-weight:900;color:#c42a6d;letter-spacing:4px;text-shadow:0 3px 0 #fff}
+#medalha .fita{display:inline-block;margin-top:6px;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(180deg,#ff8cc6,#ff4f9a);padding:2px 22px 0;border-radius:20px;box-shadow:0 4px 0 #c42a6d}
 </style>
 </head>
 <body>
@@ -152,6 +169,7 @@ h1{font-weight:800;color:#e0408a;text-shadow:0 3px 0 #fff,0 6px 0 rgba(224,64,13
     <button class="btn-redondo voltar">⬅️</button>
     <div class="modos">
       <button class="modo" data-m="nome">⭐ Nome</button>
+      <button class="modo" data-m="palavras">🐱 Palavras</button>
       <button class="modo" data-m="letras">ABC</button>
       <button class="modo" data-m="numeros">123</button>
     </div>

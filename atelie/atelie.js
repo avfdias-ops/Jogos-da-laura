@@ -1,10 +1,10 @@
-/* O Ateli\u00ea da Laura: pintar, desenhar e escrever (tra\u00e7ar) */
+/* O Ateliê da Laura: pintar, desenhar e escrever (traçar) */
 (function () {
   const L = window.Laura;
   const $ = s => document.querySelector(s);
   const CORES = ['#ff4f5e', '#ff8c42', '#ffd23f', '#b5e655', '#2fbf71', '#4cc9f0', '#3a86ff', '#9b5de5', '#ff6fb5', '#ffc4dd', '#c08552', '#ffffff', '#9aa0a6', '#3b2a59'];
   const NOMES_COR = { '#ff4f5e': 'vermelho', '#ff8c42': 'cor de laranja', '#ffd23f': 'amarelo', '#b5e655': 'verde-claro', '#2fbf71': 'verde', '#4cc9f0': 'azul-claro', '#3a86ff': 'azul', '#9b5de5': 'roxo', '#ff6fb5': 'cor de rosa', '#ffc4dd': 'rosa-claro', '#c08552': 'castanho', '#ffffff': 'branco', '#9aa0a6': 'cinzento', '#3b2a59': 'preto' };
-  const SELOS = ['\u2b50', '\ud83d\udc96', '\ud83c\udf38', '\ud83e\udd8b', '\u2728', '\ud83c\udf80', '\ud83c\udf08', '\ud83c\udf6d', '\ud83d\udc1e', '\ud83d\udc51', '\ud83c\udf1f', '\ud83c\udf53', '\ud83d\udc31', '\ud83e\udd84'];
+  const SELOS = ['⭐', '💖', '🌸', '🦋', '✨', '🎀', '🌈', '🍭', '🐞', '👑', '🌟', '🍓', '🐱', '🦄'];
 
   function ir(id) { L.calar(); L.ecra(id); if (id === 'galeria') montarGaleria(); if (id === 'desenhar') abrirDesenho(); if (id === 'tracar') abrirTracar(); }
   document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
@@ -19,7 +19,7 @@
     <pattern id="bolinhas" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ffc4dd"/><circle cx="9" cy="9" r="4.5" fill="#fff"/></pattern>
     <pattern id="riscas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#b8e6ff"/><rect width="8" height="16" fill="#fff"/></pattern>
   </defs>`;
-  const ESPECIAIS = [['url(#arco)', 'linear-gradient(135deg,#ff4f5e,#ffd23f,#2fbf71,#3a86ff,#9b5de5)', 'arco-\u00edris'], ['url(#bolinhas)', 'radial-gradient(circle,#fff 30%,#ffc4dd 32%) 0 0/16px 16px', 'bolinhas'], ['url(#riscas)', 'repeating-linear-gradient(45deg,#b8e6ff 0 6px,#fff 6px 12px)', 'riscas']];
+  const ESPECIAIS = [['url(#arco)', 'linear-gradient(135deg,#ff4f5e,#ffd23f,#2fbf71,#3a86ff,#9b5de5)', 'arco-íris'], ['url(#bolinhas)', 'radial-gradient(circle,#fff 30%,#ffc4dd 32%) 0 0/16px 16px', 'bolinhas'], ['url(#riscas)', 'repeating-linear-gradient(45deg,#b8e6ff 0 6px,#fff 6px 12px)', 'riscas']];
   let pinturas = L.ler('pinturas', {});
   let atual = null, corP = CORES[0], seloP = null, hist = [];
   const svgDe = (d, mini) => `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${DEFS}${d.svg}</svg>`;
@@ -86,7 +86,7 @@
     const pal = $('#pPaleta');
     montarPaleta(pal, c => { corP = c; seloP = null; $('#pSelos').classList.remove('ver'); }, ESPECIAIS);
     corP = CORES[0];
-    const bs = document.createElement('button'); bs.className = 'ferr'; bs.textContent = '\u2b50';
+    const bs = document.createElement('button'); bs.className = 'ferr'; bs.textContent = '⭐';
     bs.onclick = () => { pal.querySelectorAll('.cor,.ferr').forEach(x => x.classList.remove('sel')); bs.classList.add('sel'); $('#pSelos').classList.add('ver'); seloP = seloP || SELOS[0]; $('#pSelos button').classList.add('sel'); L.som.toque(); L.falar('Autocolantes! Toca no desenho para colar.'); };
     pal.appendChild(bs);
     montarSelos($('#pSelos'), s => seloP = s);
@@ -112,7 +112,7 @@
   function verificarCompleto(svg) {
     const rs = [...svg.querySelectorAll('.r')];
     const pintadas = rs.filter(r => r.style.fill && r.style.fill !== 'rgb(255, 255, 255)' && r.style.fill !== '#ffffff').length;
-    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Pintaste o desenho todo, com tanto cuidado e paci\u00eancia! Escolheste as cores uma a uma.'); }
+    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Pintaste o desenho todo, com tanto cuidado e paciência! Escolheste as cores uma a uma.'); }
   }
   $('#pVoltar').onclick = () => { L.som.toque(); guardarPintura(); ir('galeria'); };
   $('#pDesfazer').onclick = () => {
@@ -151,10 +151,10 @@
     const pal = $('#dPaleta');
     if (pal.children.length) return;
     montarPaleta(pal, c => { corD = c; if (ferr !== 'pincel') escolherFerr('pincel'); });
-    const fs = [['pincel', '\ud83d\udd8c\ufe0f'], ['arco', '\ud83c\udf08'], ['brilho', '\u2728'], ['selo', '\u2b50'], ['borracha', '\ud83e\uddfd']];
+    const fs = [['pincel', '🖌️'], ['arco', '🌈'], ['brilho', '✨'], ['selo', '⭐'], ['borracha', '🧽']];
     fs.forEach(([f, ic]) => {
       const b = document.createElement('button'); b.className = 'ferr' + (f === 'pincel' ? ' sel' : ''); b.dataset.f = f; b.textContent = ic;
-      b.onclick = () => { L.som.toque(); escolherFerr(f); L.falar({ pincel: 'Pincel', arco: 'Pincel arco-\u00edris!', brilho: 'Estrelinhas!', selo: 'Autocolantes!', borracha: 'Borracha' }[f]); };
+      b.onclick = () => { L.som.toque(); escolherFerr(f); L.falar({ pincel: 'Pincel', arco: 'Pincel arco-íris!', brilho: 'Estrelinhas!', selo: 'Autocolantes!', borracha: 'Borracha' }[f]); };
       pal.appendChild(b);
     });
     [8, 16, 30].forEach(s => {
@@ -201,7 +201,7 @@
     const d = devicePixelRatio || 1, w = tam * d;
     if (ferr === 'brilho') {
       const dist = Math.hypot(x1 - x0, y1 - y0);
-      if (dist < w * 1.2 && dist > .5) return; // espa\u00e7ar as estrelas
+      if (dist < w * 1.2 && dist > .5) return; // espaçar as estrelas
       estrela(x1 + (Math.random() - .5) * w, y1 + (Math.random() - .5) * w, w * (.6 + Math.random() * .6), `hsl(${Math.random() * 360},95%,60%)`);
       if (Math.random() < .3) L.som.pincel(); ultimo = [x1, y1]; return;
     }
@@ -213,9 +213,9 @@
   $('#dDesfazer').onclick = () => { const im = desfazer.pop(); if (im) { tx.putImageData(im, 0, 0); L.som.toque(); try { L.guardar('desenho', tela.toDataURL('image/jpeg', .7)); } catch (e) {} } };
   $('#dLimpar').onclick = () => { guardarDesfazer(); tx.fillStyle = '#fff'; tx.fillRect(0, 0, tela.width, tela.height); L.som.toque(); L.falar('Folha nova!'); L.guardar('desenho', null); };
 
-  /* ================= ESCREVER (tra\u00e7ar) ================= */
-  const NOME_L = { A: '\u00e1', B: 'b\u00ea', C: 'c\u00ea', D: 'd\u00ea', E: '\u00e9', F: '\u00e9fe', G: 'gu\u00ea', H: 'ag\u00e1', I: 'i', J: 'jota', K: 'capa', L: '\u00e9le', M: '\u00e9me', N: '\u00e9ne', O: '\u00f3', P: 'p\u00ea', Q: 'qu\u00ea', R: '\u00e9rre', S: '\u00e9sse', T: 't\u00ea', U: 'u', V: 'v\u00ea', W: 'd\u00e2blio', X: 'xis', Y: '\u00edpsilon', Z: 'z\u00ea' };
-  const EXEMPLO = { A: 'abelha', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'flor', G: 'gato', H: 'hipop\u00f3tamo', I: 'ilha', J: 'joaninha', K: 'kiwi', L: 'lua', M: 'ma\u00e7\u00e3', N: 'nuvem', O: 'ovo', P: 'pato', Q: 'queijo', R: 'rato', S: 'sol', T: 'tartaruga', U: 'uva', V: 'vaca', W: 'web', X: 'xilofone', Y: 'iate', Z: 'zebra' };
+  /* ================= ESCREVER (traçar) ================= */
+  const NOME_L = { A: 'á', B: 'bê', C: 'cê', D: 'dê', E: 'é', F: 'éfe', G: 'guê', H: 'agá', I: 'i', J: 'jota', K: 'capa', L: 'éle', M: 'éme', N: 'éne', O: 'ó', P: 'pê', Q: 'quê', R: 'érre', S: 'ésse', T: 'tê', U: 'u', V: 'vê', W: 'dâblio', X: 'xis', Y: 'ípsilon', Z: 'zê' };
+  const EXEMPLO = { A: 'abelha', B: 'bola', C: 'casa', D: 'dado', E: 'estrela', F: 'flor', G: 'gato', H: 'hipopótamo', I: 'ilha', J: 'joaninha', K: 'kiwi', L: 'lua', M: 'maçã', N: 'nuvem', O: 'ovo', P: 'pato', Q: 'queijo', R: 'rato', S: 'sol', T: 'tartaruga', U: 'uva', V: 'vaca', W: 'web', X: 'xilofone', Y: 'iate', Z: 'zebra' };
   const quadro = $('#quadro'), qx = quadro.getContext('2d');
   let modo = 'nome', seq = [], k = 0, amostras = [], tinta = [], corT = '#ff6fb5', feito = false, escala = 1, ox = 0, oy = 0, apontador = null, ultimoT = null;
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -228,23 +228,58 @@
   }
   // nome a treinar no ecrã Escrever (guardado à parte: 'nome' continua a ser o da Laura na Aventura)
   const nomeGuardado = () => (L.ler('nome_tracar', null) || L.ler('nome', 'LAURA') || 'LAURA');
-  const limparNome = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ]/g, '').replace(/ +/g, ' ').trim().slice(0, 14);
+  const limparNome = n => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z ]/g, '').replace(/ +/g, ' ').trim().slice(0, 14);
   // nomes da família, prontos a escolher (pedido do pai)
   const FAMILIA = ['Laura', 'Simão', 'Sandra', 'Alceu', 'Mariana', 'Tia Rita', 'Vó Laura'];
+  // mais nomes (nomes portugueses comuns, para os amigos da escola)
+  const MAIS_NOMES = ['Maria', 'Leonor', 'Matilde', 'Beatriz', 'Carolina', 'Alice', 'Inês', 'Sofia', 'Clara', 'Francisca', 'Margarida', 'Rita', 'Ana', 'Eva',
+    'Francisco', 'Santiago', 'Tomás', 'Afonso', 'Duarte', 'Rodrigo', 'Martim', 'Gabriel', 'Lourenço', 'Salvador', 'Miguel', 'João', 'Pedro', 'Rafael'];
+  let verMais = false;
+  // palavras com desenho para escrever (opção nova)
+  const PALAVRAS_T = [['☀️', 'SOL'], ['🌙', 'LUA'], ['🌊', 'MAR'], ['🍇', 'UVA'], ['🐱', 'GATO'], ['🦆', 'PATO'], ['⚽', 'BOLA'], ['🏠', 'CASA'], ['🧚', 'FADA'],
+    ['🐭', 'RATO'], ['🐸', 'SAPO'], ['🌸', 'FLOR'], ['🎂', 'BOLO'], ['🐟', 'PEIXE'], ['⭐', 'ESTRELA'], ['🦋', 'BORBOLETA'], ['🎄', 'NATAL'], ['❤️', 'AMOR'],
+    ['🐮', 'VACA'], ['🦁', 'LEAO'], ['🍎', 'MACA'], ['🌈', 'ARCO IRIS'], ['🐰', 'COELHO'], ['🦄', 'UNICORNIO'], ['🍓', 'MORANGO'], ['🐶', 'CAO']];
+  let palavraI = L.ler('palavra_i', 0) % PALAVRAS_T.length;
+  const palavraAtual = () => PALAVRAS_T[palavraI];
   function mostrarNomes() {
     const caixa = $('#nomesFam'); if (!caixa) return;
-    caixa.style.display = modo === 'nome' ? '' : 'none';
+    caixa.style.display = (modo === 'nome' || modo === 'palavras') ? '' : 'none';
+    caixa.classList.remove('rolaX');
+    if (modo === 'palavras') {
+      caixa.innerHTML = PALAVRAS_T.map((p, i) => `<button class="nomeFam pal${i === palavraI ? ' sel' : ''}" data-p="${i}">${p[0]}</button>`).join('');
+      caixa.classList.add('rolaX');
+      const sel = caixa.querySelector('.sel'); if (sel) caixa.scrollLeft = Math.max(0, sel.offsetLeft - caixa.clientWidth / 2 + sel.offsetWidth / 2);
+      return;
+    }
     if (modo !== 'nome') return;
     const atual = nomeGuardado(), extra = L.ler('nomes_extra', []);
     const lista = FAMILIA.concat(extra.filter(n => !FAMILIA.some(f => limparNome(f) === limparNome(n))));
-    caixa.innerHTML = lista.map(n => `<button class="nomeFam${limparNome(n) === atual ? ' sel' : ''}" data-n="${n}">${n}</button>`).join('');
+    const chip = (n, cl) => `<button class="nomeFam${cl || ''}${limparNome(n) === atual ? ' sel' : ''}" data-n="${n}">${n}</button>`;
+    caixa.innerHTML = lista.map(n => chip(n)).join('') +
+      `<button class="nomeFam mais" data-mais="1">${verMais ? '▲ Menos' : '➕ Mais nomes'}</button>` +
+      (verMais ? '<div class="quebra"></div>' + MAIS_NOMES.map(n => chip(n, ' outro')).join('') : '');
   }
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.nomeFam'); if (!b) return;
-    L.som.pop(); L.guardar('nome_tracar', limparNome(b.dataset.n)); escolherModo('nome');
+    L.som.pop();
+    if (b.dataset.mais) { verMais = !verMais; mostrarNomes(); requestAnimationFrame(() => { dimQuadro(); desenharQuadro(); }); return; }
+    if (b.dataset.p != null) { palavraI = +b.dataset.p; L.guardar('palavra_i', palavraI); escolherModo('palavras'); return; }
+    if (b.classList.contains('outro')) verMais = false;
+    L.guardar('nome_tracar', limparNome(b.dataset.n)); escolherModo('nome');
   });
+  // texto que se está a escrever (nome ou palavra), com espaços
+  const textoAtual = () => modo === 'palavras' ? palavraAtual()[1] : nomeGuardado();
+  const temTexto = () => modo === 'nome' || modo === 'palavras';
+  // medalha de festa quando acaba um nome ou uma palavra
+  function medalha(txt, emo) {
+    let m = $('#medalha');
+    if (!m) { m = document.createElement('div'); m.id = 'medalha'; document.body.appendChild(m); }
+    m.innerHTML = `<div class="raiosM"></div><div class="disco"><div class="emoM">${emo}</div><div class="txtM">${txt}</div><div class="fita">Que esforço! ✨</div></div>`;
+    m.classList.remove('ver'); void m.offsetWidth; m.classList.add('ver');
+    setTimeout(() => m.classList.remove('ver'), 3400);
+  }
   function sequencia() {
-    if (modo === 'nome') return nomeGuardado().split('').filter(c => TRACOS[c]);
+    if (temTexto()) return textoAtual().split('').filter(c => TRACOS[c]);
     if (modo === 'letras') return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
     return '0123456789'.split('');
   }
@@ -252,9 +287,9 @@
     if (!$('#tPaleta').children.length) {
       montarPaleta($('#tPaleta'), c => { corT = c; desenharQuadro(); }, ESPECIAIS.slice(0, 1).map(e => ['arco', e[1], e[2]]));
       const sel = $('#tPaleta').children[8]; $('#tPaleta').querySelectorAll('.cor').forEach(x => x.classList.remove('sel')); sel.classList.add('sel');
-      const lapis = document.createElement('button'); lapis.className = 'ferr'; lapis.textContent = '\u270f\ufe0f'; lapis.title = 'Mudar o nome (para os pais)';
+      const lapis = document.createElement('button'); lapis.className = 'ferr'; lapis.textContent = '✏️'; lapis.title = 'Mudar o nome (para os pais)';
       lapis.onclick = () => {
-        const n = prompt('Que nome ou palavra queres treinar? (s\u00f3 letras)', nomeGuardado());
+        const n = prompt('Que nome ou palavra queres treinar? (só letras)', nomeGuardado());
         if (n == null) return;
         const limpo = limparNome(n);
         if (limpo) {
@@ -276,15 +311,18 @@
   }
   function topo() {
     const t = $('#palavraTopo');
-    if (modo === 'nome') { let i = 0; t.innerHTML = nomeGuardado().split('').map(c => { if (!TRACOS[c]) return '<span class="esp"></span>'; const j = i++; return `<span data-i="${j}" class="${j < k ? 'feita' : j === k ? 'atual' : ''}">${c}</span>`; }).join(''); }
+    if (temTexto()) { let i = 0; t.innerHTML = (modo === 'palavras' ? `<span class="emoP">${palavraAtual()[0]}</span>` : '') + textoAtual().split('').map(c => { if (!TRACOS[c]) return '<span class="esp"></span>'; const j = i++; return `<span data-i="${j}" class="${j < k ? 'feita' : j === k ? 'atual' : ''}">${c}</span>`; }).join(''); }
     else t.innerHTML = `<span class="atual">${seq[k]}</span>`;
   }
   function falarLetra() {
     const c = seq[k];
-    if (/\d/.test(c)) L.falar('O n\u00famero ' + c + '. Segue os pontinhos com o dedo.');
-    else if (modo === 'nome' && k === 0) L.falar(`Vamos escrever ${nomeGuardado().toLowerCase()}! Primeiro, a letra ${NOME_L[c]}.`);
-    else L.falar(`A letra ${NOME_L[c]}, de ${modo === 'nome' ? nomeGuardado().toLowerCase() : EXEMPLO[c]}.`);
+    if (/\d/.test(c)) L.falar('O número ' + c + '. Segue os pontinhos com o dedo.');
+    else if (temTexto() && k === 0) L.falar(`Vamos escrever ${falado()}! Primeiro, a letra ${NOME_L[c]}.`);
+    else L.falar(`A letra ${NOME_L[c]}, de ${temTexto() ? falado() : EXEMPLO[c]}.`);
   }
+  // como se diz a palavra (com acentos, para a voz ler bem)
+  const DIZER = { LEAO: 'leão', MACA: 'maçã', 'ARCO IRIS': 'arco-íris', UNICORNIO: 'unicórnio', CAO: 'cão' };
+  const falado = () => modo === 'palavras' ? (DIZER[palavraAtual()[1]] || palavraAtual()[1].toLowerCase()) : nomeGuardado().toLowerCase();
   function carregar(falar) {
     feito = false; tinta = [];
     amostras = TRACOS[seq[k]].map(amostrar);
@@ -325,7 +363,7 @@
       c.fillStyle = '#b48fd0';
       amostras.forEach(st => st.forEach((p, i) => { if (i % 3 === 0 && !p.ok) { c.beginPath(); c.arc(p.x, p.y, 2.3, 0, 7); c.fill(); } }));
     }
-    // tinta da crian\u00e7a
+    // tinta da criança
     c.lineWidth = 15;
     for (let i = 1; i < tinta.length; i++) { const a = tinta[i - 1], b = tinta[i]; if (b.novo) continue; c.strokeStyle = corTinta(i); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
     if (!feito) { c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.5)';
@@ -351,10 +389,17 @@
     if (ok > .9 && cadaUm) {
       feito = true; desenharQuadro(); L.som.certo(); L.confetis(80);
       const fim = k === seq.length - 1;
-      if (modo === 'nome') {
+      if (temTexto()) {
         topo(); $('#palavraTopo').querySelector('[data-i="' + k + '"]').className = 'feita';
-        if (fim) { L.som.fanfarra(); L.confetis(220); L.falar(`${nomeGuardado().toLowerCase()}! Escreveste ${nomeGuardado().toLowerCase()}! Treinaste letra a letra, com muita aten\u00e7\u00e3o. Que esfor\u00e7o!`); setTimeout(() => { k = 0; carregar(false); }, 3800); }
-        else { L.falar(L.escolher(['Foste devagarinho pelos pontinhos!', 'Seguiste o caminho com cuidado!', 'Est\u00e1s a treinar a tua m\u00e3o!', 'Esfor\u00e7aste-te nesta letra!'])); setTimeout(avancar, 1400); }
+        if (fim) {
+          L.som.fanfarra(); L.confetis(220); medalha(textoAtual(), modo === 'palavras' ? palavraAtual()[0] : '🏅');
+          L.falar(`${falado()}! Escreveste ${falado()}! Treinaste letra a letra, com muita atenção. Que esforço!`);
+          setTimeout(() => {
+            if (modo === 'palavras') { palavraI = (palavraI + 1) % PALAVRAS_T.length; L.guardar('palavra_i', palavraI); escolherModo('palavras'); }
+            else { k = 0; carregar(false); }
+          }, 3800);
+        }
+        else { L.falar(L.escolher(['Foste devagarinho pelos pontinhos!', 'Seguiste o caminho com cuidado!', 'Estás a treinar a tua mão!', 'Esforçaste-te nesta letra!'])); setTimeout(avancar, 1400); }
       } else { L.elogiar(() => setTimeout(avancar, 400)); }
     }
   }
@@ -377,11 +422,11 @@
   });
 
   /* ================= ARRANQUE ================= */
-  $('#btnVoz').textContent = L.vozLigada ? '\ud83d\udd0a' : '\ud83d\udd07';
-  $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '\ud83d\udd0a' : '\ud83d\udd07'; if (L.vozLigada) L.falar('Voz ligada'); };
+  $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇';
+  $('#btnVoz').onclick = () => { L.vozLigada = !L.vozLigada; localStorage.setItem('laura_voz', L.vozLigada ? '1' : '0'); $('#btnVoz').textContent = L.vozLigada ? '🔊' : '🔇'; if (L.vozLigada) L.falar('Voz ligada'); };
   L.cena('atelie');
   L.tituloArcoIris(document.querySelector('#menu h1'));
-  L.toqueInicial('O Ateli\u00ea da Laura', L.paleta(), 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
-    L.ecra('menu'); L.falar('Bem-vinda ao teu ateli\u00ea! Queres pintar, desenhar ou escrever?');
+  L.toqueInicial('O Ateliê da Laura', L.paleta(), 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
+    L.ecra('menu'); L.falar('Bem-vinda ao teu ateliê! Queres pintar, desenhar ou escrever?');
   });
 })();

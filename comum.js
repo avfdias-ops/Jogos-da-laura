@@ -237,7 +237,7 @@
   document.addEventListener('touchmove', function (e) {
     const t = e.target.closest ? e.target : null;
     if (!t) return e.preventDefault();
-    if (t.closest('.galeria, .painel-jog')) return;
+    if (t.closest('.galeria, .painel-jog, .rolaX')) return;
     // ecrãs que não cabem deixam deslizar, menos em cima das folhas de pintar/escrever
     if (t.closest('.ecra.rola, .inicio-toque.rola') && !t.closest('#tela, #quadro, #folha, .sem-rolar')) return;
     e.preventDefault();
