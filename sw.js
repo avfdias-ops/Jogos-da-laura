@@ -1,5 +1,5 @@
 /* Guarda os jogos para funcionarem sem internet. Primeiro tenta a rede (para receber novidades). */
-const CACHE = 'jogos-laura-v9';
+const CACHE = 'jogos-laura-v10';
 const FICHEIROS = ['/', '/index.html', '/comum.css', '/comum.js', '/arte.js', '/natal.js', '/icone-180.png',
   '/aventura/', '/aventura/index.html', '/aventura/aventura.js',
   '/atelie/', '/atelie/index.html', '/atelie/atelie.js', '/atelie/desenhos.js', '/atelie/desenhos2.js', '/atelie/desenhos3.js', '/atelie/desenhos4.js', '/atelie/musica.js'];

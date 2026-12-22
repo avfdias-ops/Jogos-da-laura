@@ -38,6 +38,17 @@ a.jogo:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;bac
 .j3 .arte{-webkit-animation:flutua 3.4s ease-in-out infinite;animation:flutua 3.4s ease-in-out infinite}
 .jogo b{font-size:max(26px,min(3.6vw,38px))}
 .chao-flor{position:absolute;bottom:34%;width:30px;height:30px}
+/* ---------- gráficos dez. 2026 (2) ---------- */
+.jogos>a{-webkit-animation:cartaEntra .7s cubic-bezier(.2,1.5,.4,1) backwards;animation:cartaEntra .7s cubic-bezier(.2,1.5,.4,1) backwards}
+.jogos>a:nth-child(2){-webkit-animation-delay:.12s;animation-delay:.12s}.jogos>a:nth-child(3){-webkit-animation-delay:.24s;animation-delay:.24s}
+@-webkit-keyframes cartaEntra{from{opacity:0;-webkit-transform:translateY(60px) scale(.7) rotate(-6deg)}to{opacity:1;-webkit-transform:none}}
+@keyframes cartaEntra{from{opacity:0;transform:translateY(60px) scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+.selo{position:absolute;top:10px;left:10px;z-index:3;font-size:max(17px,min(2.3vw,21px));font-weight:800;color:#7a4b00;background:linear-gradient(180deg,#fff6c9,#ffd23f);border:3px solid #fff;border-radius:20px;padding:1px 10px 0;box-shadow:0 4px 0 rgba(0,0,0,.15);text-shadow:none;-webkit-animation:salta 2.6s ease-in-out infinite;animation:salta 2.6s ease-in-out infinite}
+.brilhos{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+.brilhos i{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;-webkit-animation:brilha 3s ease-in-out infinite;animation:brilha 3s ease-in-out infinite;box-shadow:0 0 10px 3px rgba(255,255,255,.8)}
+@-webkit-keyframes brilha{0%,100%{opacity:0;-webkit-transform:scale(.3)}50%{opacity:.9;-webkit-transform:scale(1)}}
+@keyframes brilha{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.9;transform:scale(1)}}
+#casa>*{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -57,6 +68,18 @@ Laura.cena('prado');
 Laura.tituloArcoIris(document.getElementById('titulo'));
 document.getElementById('arteLili').innerHTML = Laura.lili();
 document.getElementById('artePaleta').innerHTML = Laura.paleta();
+// selos de progresso nos cartões (evolução da Laura)
+(function () {
+  var est = Laura.ler('aventura_estrelas', []), tot = 0, feitas = 0;
+  est.forEach(function (e) { if (e) { tot += e; feitas++; } });
+  var pint = Object.keys(Laura.ler('pinturas', {})).length;
+  function selo(sel, txt) { var a = document.querySelector(sel), d = document.createElement('div'); d.className = 'selo'; d.textContent = txt; a.appendChild(d); }
+  if (tot) selo('.j1', '⭐ ' + tot);
+  if (pint) selo('.j2', '🖍️ ' + pint);
+  var b = document.createElement('div'); b.className = 'brilhos';
+  for (var k = 0; k < 14; k++) { var i = document.createElement('i'); i.style.left = (Math.random() * 100) + '%'; i.style.top = (Math.random() * 70) + '%'; i.style.animationDelay = (-Math.random() * 3) + 's'; i.style.webkitAnimationDelay = i.style.animationDelay; b.appendChild(i); }
+  document.body.appendChild(b);
+})();
 </script>
 <script src="natal.js"></script>
 </body>

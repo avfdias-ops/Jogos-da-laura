@@ -94,10 +94,10 @@
     ESTACOES.forEach((e, i) => {
       const b = document.createElement('button');
       const ok = desbloqueada(i);
-      b.className = `estacao ${e.tipo}` + (ok ? '' : ' fechada') + (i === atual && !estrelas[i] ? ' atual' : '');
+      b.className = `estacao ${e.tipo}` + (ok ? '' : ' fechada') + (i === atual && !estrelas[i] ? ' atual' : '') + (estrelas[i] ? ' feita' : '');
       b.style.left = POS[i][0] + '%'; b.style.top = POS[i][1] + '%';
       const s = estrelas[i] || 0;
-      b.innerHTML = `<div class="num">${i + 1}</div><div class="ic">${ok ? e.ic : '🔒'}</div><div class="st">${s ? '⭐'.repeat(s) : ''}</div>`;
+      b.innerHTML = `<div class="num">${i + 1}</div><div class="ic">${e.ic}</div>${ok ? '' : '<div class="cad">🔒</div>'}<div class="st">${s ? '⭐'.repeat(s) : ''}</div>`;
       b.onclick = () => {
         if (!ok) { L.som.errado(); L.falar('Primeiro acaba a etapa anterior!'); L.animarEl(b, 'abana'); return; }
         L.som.pop(); comecar(i);
@@ -110,10 +110,21 @@
     const ini = animarPara != null ? animarPara - 1 : atual;
     lili.style.left = POS[Math.max(0, ini)][0] + '%'; lili.style.top = POS[Math.max(0, ini)][1] + '%';
     t.appendChild(lili);
+    crescer();
     if (animarPara != null && animarPara < ESTACOES.length) {
       if (POS[animarPara][0] < POS[Math.max(0, ini)][0]) lili.classList.add('vira');
       setTimeout(() => { lili.style.left = POS[animarPara][0] + '%'; lili.style.top = POS[animarPara][1] + '%'; }, 400);
     }
+  }
+  /* barra de evolução: a Lili cresce com as etapas feitas (lagartinha → casulo → borboleta) */
+  const FASES = [[0, '🥚', 'Ovinho'], [1, '🐛', 'Lagartinha'], [6, '🐛', 'Lagarta comilona'], [12, '🌿', 'Lagarta crescida'], [17, '🍃', 'Quase casulo'], [20, '🦋', 'Borboleta!']];
+  function crescer() {
+    let c = $('#crescer');
+    if (!c) { c = document.createElement('div'); c.id = 'crescer'; $('#mapa').insertBefore(c, $('#terreno')); }
+    const feitas = Math.min(ESTACOES.length, estrelas.filter(e => e > 0).length);
+    const tot = estrelas.reduce((a, e) => a + (e || 0), 0);
+    let f = FASES[0]; FASES.forEach(x => { if (feitas >= x[0]) f = x; });
+    c.innerHTML = `<div class="fase"><span>${f[1]}</span>${f[2]}</div><div class="tubo"><i style="width:${Math.round(feitas / ESTACOES.length * 100)}%"></i><b>${feitas} / ${ESTACOES.length} etapas</b></div><div class="estr">⭐ ${tot}</div>`;
   }
   function abrirMapa(animarPara) {
     L.calar(); L.ecra('mapa'); desenharMapa(animarPara);

@@ -6,7 +6,14 @@
   const NOMES_COR = { '#ff4f5e': 'vermelho', '#ff8c42': 'cor de laranja', '#ffd23f': 'amarelo', '#b5e655': 'verde-claro', '#2fbf71': 'verde', '#4cc9f0': 'azul-claro', '#3a86ff': 'azul', '#9b5de5': 'roxo', '#ff6fb5': 'cor de rosa', '#ffc4dd': 'rosa-claro', '#c08552': 'castanho', '#ffffff': 'branco', '#9aa0a6': 'cinzento', '#3b2a59': 'preto' };
   const SELOS = ['⭐', '💖', '🌸', '🦋', '✨', '🎀', '🌈', '🍭', '🐞', '👑', '🌟', '🍓', '🐱', '🦄'];
 
-  function ir(id) { L.calar(); L.ecra(id); if (id === 'galeria') montarGaleria(); if (id === 'desenhar') abrirDesenho(); if (id === 'tracar') abrirTracar(); }
+  // contadores nos cartões do menu (a Laura vê o que já fez)
+  function contadores() {
+    const p = Object.keys(L.ler('pinturas', {})).length, n = L.ler('palavras_feitas', 0);
+    const pos = (sel, txt) => { const c = document.querySelector(sel); if (!c) return; let e = c.querySelector('.conta'); if (!e) { e = document.createElement('div'); e.className = 'conta'; c.appendChild(e); } e.textContent = txt; e.style.display = txt ? '' : 'none'; };
+    pos('.carta[data-ir=galeria]', p ? '🖍️ ' + p + (p === 1 ? ' desenho' : ' desenhos') : '');
+    pos('.carta[data-ir=tracar]', n ? '✍️ ' + n + (n === 1 ? ' palavra' : ' palavras') : '');
+  }
+  function ir(id) { if (id === 'menu') contadores(); L.calar(); L.ecra(id); if (id === 'galeria') montarGaleria(); if (id === 'desenhar') abrirDesenho(); if (id === 'tracar') abrirTracar(); }
   document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
     L.som.pop(); ir(b.dataset.ir);
     L.falar({ galeria: 'Escolhe um desenho para pintar!', desenhar: 'Desenha o que quiseres!', tracar: 'Vamos escrever! Segue os pontinhos com o dedo.' }[b.dataset.ir]);
@@ -51,6 +58,9 @@
     DESENHOS.filter(d => !window.CATEGORIAS || d.cat === categoria).forEach(d => {
       const b = document.createElement('button'); b.className = 'miniatura'; b.innerHTML = svgDe(d);
       aplicar(b.querySelector('svg'), d.id);
+      const rs = b.querySelectorAll('.r'), pint = ((pinturas[d.id] || {}).f || []).filter(c => c && c !== 'rgb(255, 255, 255)' && c !== '#ffffff').length;
+      if (rs.length && pint === rs.length) { b.classList.add('feito'); b.insertAdjacentHTML('beforeend', '<div class="emblema">⭐</div>'); }
+      else if (pint) b.insertAdjacentHTML('beforeend', `<div class="emblema meio">${Math.round(pint / rs.length * 100)}%</div>`);
       b.onclick = () => { L.som.pop(); abrirPintura(d); };
       g.appendChild(b);
     });
@@ -392,7 +402,7 @@
       if (temTexto()) {
         topo(); $('#palavraTopo').querySelector('[data-i="' + k + '"]').className = 'feita';
         if (fim) {
-          L.som.fanfarra(); L.confetis(220); medalha(textoAtual(), modo === 'palavras' ? palavraAtual()[0] : '🏅');
+          L.som.fanfarra(); L.confetis(220); medalha(textoAtual(), modo === 'palavras' ? palavraAtual()[0] : '🏅'); L.guardar('palavras_feitas', L.ler('palavras_feitas', 0) + 1);
           L.falar(`${falado()}! Escreveste ${falado()}! Treinaste letra a letra, com muita atenção. Que esforço!`);
           setTimeout(() => {
             if (modo === 'palavras') { palavraI = (palavraI + 1) % PALAVRAS_T.length; L.guardar('palavra_i', palavraI); escolherModo('palavras'); }
@@ -427,6 +437,6 @@
   L.cena('atelie');
   L.tituloArcoIris(document.querySelector('#menu h1'));
   L.toqueInicial('O Ateliê da Laura', L.paleta(), 'linear-gradient(160deg,#ff8cc6,#ffd166)', () => {
-    L.ecra('menu'); L.falar('Bem-vinda ao teu ateliê! Queres pintar, desenhar ou escrever?');
+    L.ecra('menu'); contadores(); L.falar('Bem-vinda ao teu ateliê! Queres pintar, desenhar ou escrever?');
   });
 })();
