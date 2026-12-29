@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voa com o Pip">
+<meta name="theme-color" content="#3f9bf0">
+<meta name="description" content="Aprender inglês a voar de ilha em ilha com o Pip.">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Voa com o Pip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="ceu"></div>
+
+<section class="ecra" id="inicio">
+  <div class="logo"><div id="logo-pip"></div><div class="logo-t"><h1>Voa com o Pip</h1><p>Let's fly and learn English!</p></div></div>
+  <div class="lj" id="lista-jog"></div>
+  <button class="pais-b" id="abre-pais">⚙️ Pais <small>(mantém o dedo)</small></button>
+</section>
+
+<section class="ecra" id="mapa">
+  <div class="barra"><button class="red" id="sair-mapa" aria-label="Voltar">⬅️</button><div class="nome" id="quem"></div><button class="pil" id="ver-pass"><span id="milhas"></span> 📘 <b>Passaporte</b></button></div>
+  <div class="rola" id="mapa-rola"><div id="rapidos"></div><div id="ilhas"></div></div>
+</section>
+
+<section class="ecra" id="voo">
+  <div class="barra"><button class="red" id="sair-voo" aria-label="Sair">🏠</button><div id="pontos"></div></div>
+  <div class="instr"><button id="pip-mini" aria-label="Ouvir"></button><div class="bolha"><div id="instr-en"></div><div id="instr-pt"></div></div><button class="red" id="ouvir" aria-label="Ouvir outra vez">🔊</button><button class="red" id="ajuda" aria-label="Ajuda em português">❓</button></div>
+  <div id="palco"></div>
+  <div id="recado"></div>
+</section>
+
+<section class="ecra" id="fim"><div class="rola" id="fim-dentro"></div></section>
+<section class="ecra" id="passaporte"><div class="barra"><button class="red" id="sair-pass" aria-label="Voltar">⬅️</button></div><div class="rola folha" id="pass-dentro"></div></section>
+<section class="ecra" id="pais"><div class="barra"><button class="red" id="sair-pais" aria-label="Voltar">⬅️</button></div><div class="rola folha" id="pais-dentro"></div></section>
+
+<script src="palavras.js"></script>
+<script src="arte.js"></script>
+<script src="base.js"></script>
+<script src="tarefas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
