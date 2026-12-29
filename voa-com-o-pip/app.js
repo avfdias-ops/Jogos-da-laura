@@ -132,7 +132,7 @@
     h = '<div class="fim-pip">' + A.pip('ola') + '</div><div class="fim-cx"><h2>' + t[0] + '</h2><p>' + t[1] + '</p>';
     if (il) h += '<div class="carimbo" style="color:' + A.tom(il.cor, -.3) + '"><span>PIP AIR</span><b>' + il.en + '</b><span>★ ' + il.pt + ' ★</span></div>';
     var ws = r.treinadas.slice(0, 6); if (ws.length) h += '<div class="fim-pal">' + ws.map(function (w, k) { return '<button data-k="' + k + '">' + A.img(w.img) + '<b>' + w.en + '</b></button>'; }).join('') + '</div>';
-    h += ag > nb ? '<div class="novo-bal">' + A.balao(ag - 1, true) + '<span>Tens um balão novo: <b>' + A.BALOES[ag - 1].n + '</b>!</span></div>' : '<p class="mil">✈️ ' + est.milhas + ' milhas de treino' + (ag < A.BALOES.length ? '. Faltam ' + (60 - est.milhas % 60) + ' para um balão novo.' : '.') + '</p>';
+    h += ag > nb ? '<div class="novo-bal">' + A.balao(ag - 1, true) + '<span>Tens um balão novo: <b>' + A.BALOES[ag - 1].n + '</b>!</span></div>' : '<p class="mil">✈️ ' + est.milhas + ' milhas de treino' + (ag < A.BALOES.length ? (est.milhas % 60 === 59 ? '. Falta ' : '. Faltam ') + (60 - est.milhas % 60) + ' para um balão novo.' : '.') + '</p>';
     $('#fim-dentro').innerHTML = h + '<div class="fim-bts"></div></div>'; var b = $('.fim-bts');
     if (ag > nb) B.botao('bt verde', '🎈 Usar este balão', function (x) { J.balao = ag - 1; gJ(); B.som.festa(); x.textContent = '✓ Já está!'; }, b);
     B.botao('bt laranja', '🔁 Voar outra vez', function () { voa(r.o.rever && !est.rever.length ? { il: window.ILHAS[J.nivel][0] } : r.o); }, b); B.botao('bt azul', '🗺️ Ilhas', menu, b);
