@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const CORES = ['#ff4f5e', '#ff8c42', '#ffd23f', '#b5e655', '#2fbf71', '#4cc9f0', '#3a86ff', '#9b5de5', '#ff6fb5', '#ffc4dd', '#c08552', '#ffffff', '#9aa0a6', '#3b2a59'];
   const NOMES_COR = { '#ff4f5e': 'vermelho', '#ff8c42': 'cor de laranja', '#ffd23f': 'amarelo', '#b5e655': 'verde-claro', '#2fbf71': 'verde', '#4cc9f0': 'azul-claro', '#3a86ff': 'azul', '#9b5de5': 'roxo', '#ff6fb5': 'cor de rosa', '#ffc4dd': 'rosa-claro', '#c08552': 'castanho', '#ffffff': 'branco', '#9aa0a6': 'cinzento', '#3b2a59': 'preto' };
-  const SELOS = ['⭐', '💖', '🌸', '🦋', '✨', '🎀', '🌈', '🍭', '🐞', '👑', '🌟', '🍓', '🐱', '🦄'];
+  const SELOS = ['⭐', '💖', '🌸', '🦋', '✨', '🎀', '🌈', '🍭', '🐞', '👑', '🌟', '🍓', '🐱', '🦄', '🍀', '🎈', '🐣', '❄️', '🍩', '🎵'];
 
   // contadores nos cartões do menu (a Laura vê o que já fez)
   function contadores() {
@@ -46,7 +46,9 @@
     const c = $('#categorias'); c.innerHTML = '';
     (window.CATEGORIAS || []).forEach(cat => {
       const b = document.createElement('button'); b.className = 'cat' + (cat.id === categoria ? ' sel' : '');
-      b.innerHTML = `<span class="ci">${cat.ic}</span>${cat.nome}`;
+      const vistas = L.ler('cats_vistas', []);
+      b.innerHTML = `<span class="ci">${cat.ic}</span>${cat.nome}` + (cat.novo && vistas.indexOf(cat.id) < 0 && cat.id !== categoria ? '<span class="novo">NOVO</span>' : '');
+      if (cat.id === categoria && vistas.indexOf(cat.id) < 0) { vistas.push(cat.id); L.guardar('cats_vistas', vistas); }
       b.onclick = () => { categoria = cat.id; L.guardar('categoria', categoria); L.som.toque(); montarGaleria(); L.falar(cat.falar); };
       c.appendChild(b);
     });
@@ -110,9 +112,20 @@
       }
       const r = ev.target.closest('.r'); if (!r) return;
       hist.push({ r, antes: r.style.fill }); if (hist.length > 60) hist.shift();
-      r.style.fill = corP; L.som.pop(); guardarPintura(); verificarCompleto(svg);
+      r.style.fill = corP; L.som.pop(); brilhar(ev.clientX, ev.clientY, corP); guardarPintura(); verificarCompleto(svg);
     });
     L.falar('Escolhe uma cor e toca no desenho para pintar o ' + d.nome.toLowerCase() + '.');
+  }
+  // brilhinhos no sítio onde a Laura pinta
+  function brilhar(x, y, cor) {
+    const c = /^#/.test(cor) ? cor : '#ffd23f';
+    for (let k = 0; k < 8; k++) {
+      const g = document.createElement('div'); g.className = 'faisca'; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.background = c;
+      document.body.appendChild(g); void g.offsetWidth;
+      const a = k / 8 * Math.PI * 2, d = 30 + Math.random() * 30;
+      g.style.transform = `translate(${(Math.cos(a) * d).toFixed(1)}px,${(Math.sin(a) * d).toFixed(1)}px) scale(.2)`; g.style.opacity = '0';
+      setTimeout(() => g.remove(), 650);
+    }
   }
   function ajustarFolha() {
     const f = $('#folha'), a = f.parentNode; if (!a.clientWidth) return;
@@ -122,7 +135,7 @@
   function verificarCompleto(svg) {
     const rs = [...svg.querySelectorAll('.r')];
     const pintadas = rs.filter(r => r.style.fill && r.style.fill !== 'rgb(255, 255, 255)' && r.style.fill !== '#ffffff').length;
-    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); L.falar('Pintaste o desenho todo, com tanto cuidado e paciência! Escolheste as cores uma a uma.'); }
+    if (pintadas === rs.length && !svg.dataset.festa) { svg.dataset.festa = 1; L.som.fanfarra(); L.confetis(160); medalha(atual.nome, '🎨'); L.falar('Pintaste o desenho todo, com tanto cuidado e paciência! Escolheste as cores uma a uma.'); }
   }
   $('#pVoltar').onclick = () => { L.som.toque(); guardarPintura(); ir('galeria'); };
   $('#pDesfazer').onclick = () => {
