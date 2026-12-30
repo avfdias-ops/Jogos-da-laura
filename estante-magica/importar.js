@@ -24,7 +24,9 @@
     A.$$('script,style,nav,table.toc,.noprint,.ws-noexport,.mw-editsection,sup.reference,.pagenum,.pageno,#pg-header,#pg-footer,.pg-boilerplate,.reflist,.references,.navigation-not-searchable', raiz).forEach(function (e) { e.parentNode && e.parentNode.removeChild(e); });
     var BL = /^(P|H[1-6]|LI|DIV|BLOCKQUOTE|TD|DD|DT|PRE|SECTION|ARTICLE|CENTER|FIGCAPTION|BODY|TR|TABLE|TBODY|UL|OL|DL|FIGURE|HR|MAIN|HEADER)$/i;
     var at = '', tit = false;
-    function fecha() { var t = at.replace(/\s*\n\s*/g, '\n').replace(/[ \t\u00a0]+/g, ' ').trim(); if (t) B.push(tit ? { h: t.replace(/\n/g, ' ') } : { t: t }); at = ''; }
+    function fecha() { // duas quebras de linha seguidas (<br><br>) também separam parágrafos
+      (tit ? [at] : at.split(/\n\s*\n/)).forEach(function (t) { t = t.replace(/\s*\n\s*/g, '\n').replace(/[ \t\u00a0]+/g, ' ').trim(); if (t) B.push(tit ? { h: t.replace(/\n/g, ' ') } : { t: t }); }); at = '';
+    }
     (function anda(n) {
       for (var f = n.firstChild; f; f = f.nextSibling) {
         if (f.nodeType === 3) at += f.nodeValue.replace(/\s+/g, ' ');
@@ -59,11 +61,18 @@
       return o.map(function (x) { return x.trim(); }).filter(Boolean);
     }
     B.forEach(function (b) {
-      if (b.h) { if (at && !at.t && at.cap && !at.img) at.cap += ' · ' + b.h; else nova({ cap: b.h }); return; }
+      if (b.h) { if (at && !at.t && at.cap && !at.img) at.cap = (at.cap + ' · ' + b.h).length > 80 ? b.h : at.cap + ' · ' + b.h; else nova({ cap: b.h }); return; }
       if (b.img) { if (at && !at.img && !at.t) at.img = b.img; else nova({ img: b.img }); return; }
       parte(b.t).forEach(function (t) { if (!at || (at.t && (at.t + t).length > max)) nova(); at.t += (at.t ? '\n\n' : '') + t; });
     });
     return P.filter(function (p) { return p.t || p.img; });
+  };
+
+  /* Separar uma coletânea em histórias, para se escolher quais entram */
+  I.historias = function (B) {
+    var H = [], at = null;
+    B.forEach(function (b, k) { if (b.h) { if (at && at.b.length === 0) at.n = b.h; else { at = { n: b.h, b: [] }; H.push(at); } } else { if (!at) { at = { n: 'Início', b: [] }; H.push(at); } at.b.push(b); } });
+    return H.filter(function (h) { h.tam = h.b.reduce(function (s, b) { return s + (b.t || '').length; }, 0); return h.tam > 40 || h.b.some(function (b) { return b.img; }); });
   };
 
   /* ---------- Ficheiros ---------- */
@@ -141,7 +150,12 @@
       }).filter(Boolean).slice(0, 20);
     });
   };
+  function moderna(d) { // alguns livros trazem também o texto em português atual: ficar só com esse
+    var a = A.$$('a[href^="#"]', d).filter(function (x) { return /^\s*modern/i.test(x.textContent); })[0], id = a && a.getAttribute('href').slice(1), e = id && (d.getElementById(id) || d.getElementsByName(id)[0]);
+    if (e) { var r = d.createRange(); r.setStart(d.body, 0); r.setEndBefore(e); r.deleteContents(); }
+    return d;
+  }
   I.abrirGut = function (r) {
-    return pedir('/net/gutenberg/' + r.id + '.html').then(function (t) { return { titulo: r.titulo, autor: r.autor, blocos: I.blocos(new DOMParser().parseFromString(t, 'text/html')), fonte: r.url }; });
+    return pedir('/net/gutenberg/' + r.id + '.html').then(function (t) { return { titulo: r.titulo, autor: r.autor, blocos: I.blocos(moderna(new DOMParser().parseFromString(t, 'text/html'))), fonte: r.url }; });
   };
 })();
