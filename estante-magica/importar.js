@@ -146,7 +146,7 @@
       var d = new DOMParser().parseFromString(x, 'application/xml'), g = function (e, n) { var y = e.getElementsByTagNameNS('*', n)[0]; return y ? y.textContent.trim() : ''; };
       return [].map.call(d.getElementsByTagNameNS('*', 'entry'), function (e) {
         var m = /ebooks\/(\d+)\b/.exec(g(e, 'id')); if (!m) return null; var a = g(e, 'content').replace(/^by /i, ''); if (/^\d+ downloads?$/.test(a)) a = '';
-        return { de: 'gut', id: m[1], titulo: g(e, 'title'), autor: a, info: (a ? a + ' · ' : '') + 'Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/' + m[1] };
+        return { de: 'gut', id: m[1], titulo: g(e, 'title').replace(/ \(Portuguese\)$/, ''), autor: a, info: (a ? a + ' · ' : '') + 'Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/' + m[1] };
       }).filter(Boolean).slice(0, 20);
     });
   };
