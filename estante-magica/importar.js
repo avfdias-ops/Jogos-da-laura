@@ -132,9 +132,13 @@
       });
     }).then(function (B) { return { titulo: r.id.split('/').pop(), autor: '', blocos: B, fonte: r.url }; });
   };
-  I.procurarGut = function (q) {
-    return pedir('/net/gutendex/books/?languages=pt&search=' + encodeURIComponent(q), 'json').then(function (r) {
-      return (r.results || []).slice(0, 20).map(function (b) { var a = (b.authors[0] && b.authors[0].name) || ''; a = a.split(', ').reverse().join(' '); return { de: 'gut', id: b.id, titulo: b.title, autor: a, info: (a ? a + ' · ' : '') + 'Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/' + b.id }; });
+  I.procurarGut = function (q) { // catálogo do próprio Gutenberg (formato OPDS), só em português
+    return pedir('/net/gutenberg/procurar?query=' + encodeURIComponent(q + ' l.pt')).then(function (x) {
+      var d = new DOMParser().parseFromString(x, 'application/xml'), g = function (e, n) { var y = e.getElementsByTagNameNS('*', n)[0]; return y ? y.textContent.trim() : ''; };
+      return [].map.call(d.getElementsByTagNameNS('*', 'entry'), function (e) {
+        var m = /ebooks\/(\d+)\b/.exec(g(e, 'id')); if (!m) return null; var a = g(e, 'content').replace(/^by /i, ''); if (/^\d+ downloads?$/.test(a)) a = '';
+        return { de: 'gut', id: m[1], titulo: g(e, 'title'), autor: a, info: (a ? a + ' · ' : '') + 'Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/' + m[1] };
+      }).filter(Boolean).slice(0, 20);
     });
   };
   I.abrirGut = function (r) {

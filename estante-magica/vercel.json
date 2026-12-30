@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/net/gutenberg/:id(\\d+).html","destination":"https://www.gutenberg.org/cache/epub/:id/pg:id-images.html"},{"source":"/net/gutendex/books/","destination":"https://gutendex.com/books/"}]}
+{"rewrites":[{"source":"/net/gutenberg/procurar","destination":"https://www.gutenberg.org/ebooks/search.opds/"},{"source":"/net/gutenberg/:id(\\d+).html","destination":"https://www.gutenberg.org/cache/epub/:id/pg:id-images.html"}]}
