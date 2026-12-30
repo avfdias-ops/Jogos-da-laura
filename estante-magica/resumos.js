@@ -89,11 +89,11 @@
   window.avaliarResumo = function (livro, texto) {
     var R = IDEIAS[livro.id] || ideiasDeTexto(livro.paginas || []);
     var t = limpo(texto), ps = palavras(texto), n = ps.length;
-    var ha = [], falta = [], partes = {};
+    var ha = [], falta = [], partes = {}, semFim = false;
     R.ideias.forEach(function (id) {
       var k = tem(id, t, ps);
       if (k >= 0) { ha.push(id.n); if (!(id.parte in partes) || k < partes[id.parte]) partes[id.parte] = k; }
-      else falta.push({ n: id.n, p: id.falta });
+      else { falta.push({ n: id.n, p: id.falta }); if (id.parte === 3) semFim = true; }
     });
     var dicas = [], fortes = [], frases = texto.split(/[.!?…]+/).filter(function (f) { return palavras(f).length > 1; });
     var min = R.min, max = R.max;
@@ -119,7 +119,7 @@
     var errado = false; R.cuidado.forEach(function (c) { if (c.re.test(t)) { errado = true; dicas.unshift(c.m); } });
     var cob = R.ideias.length ? ha.length / R.ideias.length : 1, nivel;
     if (n < Math.min(12, min)) nivel = 0;
-    else if (cob >= 0.8 && n >= min && n <= max * 1.15 && !copia && !ordemMa && !errado && !(n > 30 && frases.length < 2)) nivel = 3;
+    else if (cob >= 0.8 && !semFim && n >= min && n <= max * 1.15 && !copia && !ordemMa && !errado && !(n > 30 && frases.length < 2)) nivel = 3;
     else if (cob >= 0.5) nivel = 2; else nivel = 1;
     var v = [
       ['Ainda é só um começo', 'Escreve mais um pouco e pede outra vez a avaliação.'],
